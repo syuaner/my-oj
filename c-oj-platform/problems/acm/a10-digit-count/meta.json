@@ -1,0 +1,64 @@
+{
+  "chapter": "acm",
+  "order": 10,
+  "title": "字符串统计",
+  "difficulty": 1,
+  "tags": [
+    "多组数据",
+    "字符串",
+    "字符统计"
+  ],
+  "summary": "统计每行字符串中数字字符的个数，练习整行读入。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "每行一个不含空格的字符串，长度在 `1` 到 `1000` 之间",
+    "行数在 `1` 到 `1000` 之间，读到 EOF 为止",
+    "只统计 `0`–`9` 这十个数字字符"
+  ],
+  "out_of_scope": [
+    "不会出现空行",
+    "字符串中不含空格",
+    "不需要区分数字字符与数值"
+  ],
+  "hints": [
+    "用 `fgets` 读整行，比 `scanf(\"%s\")` 更稳妥",
+    "判断 `'0' <= c && c <= '9'`，或用 `isdigit((unsigned char)c)`",
+    "读到 EOF 时 `fgets` 返回 `NULL`，循环条件直接写 `while (fgets(...))`"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（字母+数字）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "无数字与全数字",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "标点混合",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 100–500 行",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "1000 行与长字符串",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "abc123\n",
+      "output": "3\n"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "chapter": "memory",
+  "order": 4,
+  "title": "手写倍增动态数组",
+  "difficulty": 3,
+  "mode": "function",
+  "tags": ["new[]", "delete[]", "动态数组", "倍增扩容", "内存检查"],
+  "summary": "基于 struct IntVec 实现支持容量翻倍扩容的 push、popBack、get 和 destroy。",
+  "knowledge": ["动态数组倍增扩容（0 -> 1 -> 2 -> 4 ...）", "旧缓冲区拷贝与释放", "内存泄漏与分配次数检测"],
+  "interface": "// 判题机已定义以下结构体，请勿重复定义：\nstruct IntVec {\n    int* data = nullptr;\n    int size = 0;\n    int cap = 0;\n};\n\n// 你需要实现以下四个函数（不要写 main）\nvoid push(IntVec& v, int x);\nvoid popBack(IntVec& v);\nint get(const IntVec& v, int idx);\nvoid destroy(IntVec& v);",
+  "forbid": [
+    {"pattern": "\\b(malloc|calloc|realloc|free)\\s*\\(", "message": "本题考察 C++ 动态内存，请使用 new[] / delete[]，不要使用 malloc/calloc/realloc/free"},
+    {"pattern": "\\bvector\\b", "message": "本题要求手写动态数组，请不要使用 std::vector"}
+  ],
+  "require": [],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= Q <= 100000`",
+    "`-1000000000 <= x <= 1000000000`",
+    "`GET` 查询保证下标合法（`0 <= idx < v.size`）",
+    "容量必须采用翻倍策略（0 -> 1 -> 2 -> 4 ...），判题机将检查总分配次数不超过 `2 * ceil(log2(max_size)) + 5` 且结束时无内存泄漏"
+  ],
+  "out_of_scope": [
+    "`popBack` 在数组为空时直接忽略即可，无需缩容",
+    "`destroy` 需释放内存并将 `data = nullptr; size = 0; cap = 0;`，重复调用需安全"
+  ],
+  "hints": [
+    "当 `v.size == v.cap` 时，令 `newCap = (v.cap == 0 ? 1 : v.cap * 2)`，申请 `new int[newCap]`，拷贝旧数据后 `delete[] v.data`，更新 `v.data` 和 `v.cap`",
+    "每次扩容都记得先拷贝旧元素再 `delete[] v.data`，防止内存泄漏"
+  ],
+  "starter_code": "// IntVec 已由判题机定义：struct IntVec { int* data = nullptr; int size = 0; int cap = 0; };\n\nvoid push(IntVec& v, int x) {\n    // TODO: 容量不足时按 0 -> 1 -> 2 -> 4 翻倍扩容\n}\n\nvoid popBack(IntVec& v) {\n    // TODO: 若非空则移除末尾元素\n}\n\nint get(const IntVec& v, int idx) {\n    // TODO: 返回下标 idx 处的元素\n    return 0;\n}\n\nvoid destroy(IntVec& v) {\n    // TODO: 释放 v.data 并重置成员\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（基本操作）", "score": 10},
+    {"tests": "2-3", "scale": "空数组 pop 与小规模边界（Q ≤ 30）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机混合操作（Q ≤ 5000）", "score": 10},
+    {"tests": "7-9", "scale": "大批量连续 push 检测倍增扩容（Q ≤ 50000）", "score": 10},
+    {"tests": "10", "scale": "最大规模混合操作（Q = 100000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "8\nPUSH 10\nPUSH 20\nPUSH 30\nGET 1\nPOP\nSIZE\nPUSH 40\nGET 2\n", "output": "20\n2\n40\n"}
+  ]
+}

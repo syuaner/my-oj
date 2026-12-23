@@ -1,0 +1,48 @@
+{
+  "chapter": "stl",
+  "order": 4,
+  "title": "手写泛型迭代器算法",
+  "difficulty": 3,
+  "mode": "function",
+  "tags": ["函数模板", "迭代器", "泛型编程", "STL"],
+  "summary": "实现函数模板 myFind 与 myReverse，同时支持原生指针 int*、std::vector<int>::iterator 与 std::string::iterator。",
+  "knowledge": ["函数模板 template <class It, class T>", "左闭右开区间 [first, last)", "迭代器的通用操作 ++、--、!=、*", "原生指针也是合法的迭代器"],
+  "interface": "// 你需要实现以下两个函数模板（不要写 main）\ntemplate <class It, class T>\nIt myFind(It first, It last, const T& val);\n\ntemplate <class It>\nvoid myReverse(It first, It last);",
+  "forbid": [
+    {"pattern": "(?<![\\w])(std::)?(find|reverse)\\s*\\(", "message": "请手写迭代器循环，不要调用 std::find 或 std::reverse"}
+  ],
+  "require": [
+    {"pattern": "\\btemplate\\b", "message": "本题考察泛型编程，请使用 template 定义函数模板"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`0 <= n <= 5000`（数组与 vector 长度）",
+    "字符串长度 `0 <= |s| <= 5000`，仅含可见非空白 ASCII 字符（空串用 `-` 占位由判题机转为空字符串）",
+    "`myFind` 未找到目标时必须返回 `last`"
+  ],
+  "out_of_scope": [
+    "区间 `[first, last)` 保证合法（`first <= last`）",
+    "不需要编写 `main` 函数与输入输出"
+  ],
+  "hints": [
+    "`myFind` 遍历区间：`for (; first != last; ++first) { if (*first == val) return first; } return last;`",
+    "`myReverse` 注意兼容空区间 `[first, first)` 与双向迭代器（只依赖 `!=`、`++`、`--`）：`while (first != last) { --last; if (first == last) break; std::swap(*first, *last); ++first; }`",
+    "交换元素可以使用 `<utility>` 中的 `std::swap(*first, *last)` 或临时变量 `auto tmp = *first;`"
+  ],
+  "starter_code": "#include <utility>\n\ntemplate <class It, class T>\nIt myFind(It first, It last, const T& val) {\n    // TODO: 在 [first, last) 中查找第一个等于 val 的元素，未找到返回 last\n    return last;\n}\n\ntemplate <class It>\nvoid myReverse(It first, It last) {\n    // TODO: 原地反转区间 [first, last) 中的元素\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（原生数组 + vector + string）", "score": 10},
+    {"tests": "2-4", "scale": "边界情况（空区间 / 单元素 / 查找失败）", "score": 10},
+    {"tests": "5-7", "scale": "中等规模（偶/奇数长度、重复元素）", "score": 10},
+    {"tests": "8-9", "scale": "较大规模（n ≤ 2000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（n = 5000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "5 30\n10 20 30 40 50\n4 99\n1 2 3 4\nhello l\n",
+      "output": "2\n50 40 30 20 10\n-1\n4 3 2 1\n2\nolleh\n"
+    }
+  ]
+}

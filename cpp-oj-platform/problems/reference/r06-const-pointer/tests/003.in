@@ -1,0 +1,7 @@
+4 5
+1 2 3 4
+FILL 0 4 -10000
+SUM 0 4
+FIND banana a
+FIND banana n
+FIND banana x

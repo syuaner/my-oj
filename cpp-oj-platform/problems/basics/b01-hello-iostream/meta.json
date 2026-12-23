@@ -1,0 +1,42 @@
+{
+  "chapter": "basics",
+  "order": 1,
+  "title": "你好 iostream",
+  "difficulty": 1,
+  "mode": "full",
+  "tags": ["iostream", "cin/cout", "iomanip"],
+  "summary": "用 cin/cout 读入 n 个整数，输出总和与保留两位小数的平均值。",
+  "knowledge": ["std::cin 与 std::cout", "std::fixed 与 std::setprecision", "整数除法与浮点转换"],
+  "interface": "",
+  "forbid": [
+    {"pattern": "\\b(scanf|printf)\\s*\\(", "message": "本题考察 C++ iostream，请使用 cin/cout，不要使用 scanf/printf"}
+  ],
+  "require": [],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 100000`",
+    "`-1000000 <= a[i] <= 1000000`",
+    "总和可能超过 `int` 范围，请使用 `long long`"
+  ],
+  "out_of_scope": [
+    "输入保证合法且 $n \\ge 1$，不会出现除零",
+    "不需要手动处理多余空白或非法字符"
+  ],
+  "hints": [
+    "包含 `<iostream>` 和 `<iomanip>`，输出平均值前使用 `cout << fixed << setprecision(2)`",
+    "用 `long long sum = 0;` 累加，计算平均值时用 `static_cast<double>(sum) / n` 避免整数截断"
+  ],
+  "starter_code": "#include <iostream>\n#include <iomanip>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（n = 4）", "score": 10},
+    {"tests": "2-3", "scale": "极小数据与负数（n ≤ 5）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机数据（n ≤ 1000）", "score": 10},
+    {"tests": "7-9", "scale": "大数防溢出（总和超过 int）", "score": 10},
+    {"tests": "10", "scale": "最大规模（n = 100000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "4\n10 20 30 35\n", "output": "95 23.75\n"}
+  ]
+}

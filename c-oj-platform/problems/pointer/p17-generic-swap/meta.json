@@ -1,0 +1,65 @@
+{
+  "chapter": "pointer",
+  "order": 17,
+  "title": "void* 通用交换",
+  "difficulty": 4,
+  "tags": [
+    "指针",
+    "void指针",
+    "内存"
+  ],
+  "summary": "用 void* 和字节指针交换任意类型的数据，理解「类型擦除」。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "第一行是类型 `i`（int）或 `d`（double）和元素个数 `1 <= n <= 1000`",
+    "int 元素的绝对值不超过 `10^9`；double 元素最多两位小数，绝对值不超过 `10^6`",
+    "第三行 `i j` 从 1 开始，`1 <= i, j <= n`",
+    "double 输出保留两位小数"
+  ],
+  "out_of_scope": [
+    "不需要处理结构体或字符串",
+    "i 可以等于 j",
+    "不需要检查内存对齐"
+  ],
+  "hints": [
+    "`void swap_bytes(void *a, void *b, size_t size)`",
+    "把 `void *` 转成 `unsigned char *`，逐字节交换",
+    "调用时传 `&arr[i]`、`&arr[j]` 和 `sizeof(arr[0])`；`sizeof(void)` 是非法的"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（int）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "double 数据",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "负 int 与 i = j",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 int 数据",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "随机 double 与 1000 个元素",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "i 5\n10 20 30 40 50\n2 4\n",
+      "output": "10 40 30 20 50\n"
+    }
+  ]
+}

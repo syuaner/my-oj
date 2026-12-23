@@ -1,0 +1,62 @@
+{
+  "chapter": "pointer",
+  "order": 1,
+  "title": "用指针交换两个数",
+  "difficulty": 1,
+  "tags": [
+    "指针",
+    "函数参数",
+    "解引用"
+  ],
+  "summary": "写一个 swap(int*, int*) 函数，理解函数内修改实参必须传地址。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`-10^9 <= a, b <= 10^9`",
+    "两个整数在同一行输入"
+  ],
+  "out_of_scope": [
+    "不需要考虑整数溢出",
+    "输入保证是合法整数"
+  ],
+  "hints": [
+    "函数签名写成 `void swap(int *a, int *b)`",
+    "交换的是 `*a` 和 `*b`，不是 `a` 和 `b`（交换指针本身不会影响调用者）",
+    "调用时传 `&x` 和 `&y`"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（3 和 5）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "两数相等与一正一负",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "小随机整数",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "带边界值的数据",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "±10^9 的极端值",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "3 5\n",
+      "output": "5 3\n"
+    }
+  ]
+}

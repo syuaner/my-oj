@@ -1,0 +1,43 @@
+{
+  "chapter": "memory",
+  "order": 5,
+  "title": "new / delete 单链表",
+  "difficulty": 3,
+  "mode": "function",
+  "tags": ["new", "delete", "链表", "指针引用", "内存检查"],
+  "summary": "使用 new/delete 和指针引用 Node*& 实现单链表的按位插入、删除、查找与清空。",
+  "knowledge": ["new Node / delete 释放单结点", "Node*& 指针引用修改头指针", "链表遍历与边界处理", "内存泄漏检查"],
+  "interface": "// 判题机已定义以下结点结构体，请勿重复定义：\nstruct Node {\n    int val;\n    Node* next;\n};\n\n// 你需要实现以下四个函数（不要写 main）\nvoid insertAt(Node*& head, int pos, int v);\nvoid eraseAt(Node*& head, int pos);\nint find(Node* head, int v);\nvoid clear(Node*& head);",
+  "forbid": [
+    {"pattern": "\\b(malloc|calloc|realloc|free)\\s*\\(", "message": "本题考察 C++ 动态内存，请使用 new / delete，不要使用 malloc/calloc/realloc/free"}
+  ],
+  "require": [],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= Q <= 5000`",
+    "`-1000000 <= v <= 1000000`",
+    "`-10 <= pos <= 10000`（可能越界，需按规则处理）",
+    "判题机将在所有操作结束后调用 `clear(head)` 并检查是否发生内存泄漏或重复释放"
+  ],
+  "out_of_scope": [
+    "不需要维护尾指针或长度缓存，直接按单链表遍历即可",
+    "`insertAt` 中若 `pos <= 0` 插在表头，若 `pos > len` 插在表尾；`eraseAt` 中若 `pos < 0` 或 `pos >= len` 则忽略"
+  ],
+  "hints": [
+    "因为 `head` 是引用 `Node*&`，在表头插入或删除时直接修改 `head` 即可，无需 C 语言的二级指针 `Node**`",
+    "`clear` 遍历释放时，务必先保存 `Node* nxt = cur->next;`，再 `delete cur;`，最后置 `head = nullptr;`"
+  ],
+  "starter_code": "// Node 已由判题机定义：struct Node { int val; Node* next; };\n\nvoid insertAt(Node*& head, int pos, int v) {\n    // TODO: 0-based 插入；pos <= 0 插到表头，pos > len 插到表尾\n}\n\nvoid eraseAt(Node*& head, int pos) {\n    // TODO: 0-based 删除；越界忽略\n}\n\nint find(Node* head, int v) {\n    // TODO: 返回首个等于 v 的 0-based 下标，找不到返回 -1\n    return -1;\n}\n\nvoid clear(Node*& head) {\n    // TODO: 释放全部结点并将 head 置为 nullptr\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（插入/删除/查找/打印）", "score": 10},
+    {"tests": "2-3", "scale": "空链表、表头表尾与越界边界（Q ≤ 40）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机操作与多次 clear（Q ≤ 800）", "score": 10},
+    {"tests": "7-9", "scale": "较大随机操作（Q ≤ 3000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（Q = 5000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "9\nINS 0 10\nINS 1 20\nINS 1 15\nPRINT\nFIND 15\nDEL 0\nPRINT\nFIND 10\nCLEAR\n", "output": "10 15 20\n1\n15 20\n-1\n"}
+  ]
+}

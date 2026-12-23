@@ -1,0 +1,17 @@
+{
+  "name": "My C & C++ OJ Platforms",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y gcc g++ && chmod +x .devcontainer/start-oj.sh",
+  "postStartCommand": "bash .devcontainer/start-oj.sh",
+  "forwardPorts": [8081, 8082],
+  "portsAttributes": {
+    "8081": {
+      "label": "C-OJ (C 语言刷题)",
+      "onAutoForward": "notify"
+    },
+    "8082": {
+      "label": "CPP-OJ (C++ 过渡刷题)",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}

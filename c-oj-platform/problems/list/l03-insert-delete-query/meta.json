@@ -1,0 +1,67 @@
+{
+  "chapter": "list",
+  "order": 3,
+  "title": "单链表插入、删除与查询",
+  "difficulty": 3,
+  "tags": [
+    "链表",
+    "插入",
+    "删除",
+    "指针操作"
+  ],
+  "summary": "在指定结点后插入、按值删除、按位置查询，练熟 next 指针的维护。",
+  "time_limit_ms": 1500,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n, q <= 5000`",
+    "链表中所有结点的值互不相同，范围是 `1` 到 `10^9`",
+    "`I x y` 中的 x 一定存在，且 y 不与任何结点重复",
+    "`D x` 和 `Q k` 都保证合法（x 存在，k 不超过当前长度）",
+    "一次操作后链表长度至少为 1"
+  ],
+  "out_of_scope": [
+    "不需要判断 x 是否存在",
+    "不需要处理删除后链表为空的情况",
+    "查询按 1 开始计数"
+  ],
+  "hints": [
+    "插入：找到 `x` 结点 `p`，新结点 `q` 执行 `q->next = p->next; p->next = q;`，顺序不能反",
+    "删除：用 `Node **pp = &head; while (*pp && (*pp)->val != x) pp = &(*pp)->next;`，找到后 `*pp = (*pp)->next`",
+    "删除尾结点时记得更新 `tail`；插入到尾结点后也要更新 `tail`"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（4 次操作）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与只查询",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "n、q ≤ 30 的随机操作",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "n = q = 2000 的随机操作",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = q = 5000 的随机操作",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "5 4\n10 20 30 40 50\nQ 3\nI 20 25\nD 40\nQ 5\n",
+      "output": "30\n50\n10 20 25 30 50\n"
+    }
+  ]
+}

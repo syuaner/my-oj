@@ -1,0 +1,65 @@
+{
+  "chapter": "acm",
+  "order": 7,
+  "title": "数列的和",
+  "difficulty": 2,
+  "tags": [
+    "多组数据",
+    "浮点",
+    "数学"
+  ],
+  "summary": "n、√n、√√n……求前 m 项之和，练习浮点迭代。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`0 < n <= 10000`，`n` 为实数",
+    "`1 <= m <= 100`",
+    "数据组数不超过 `1000`，读到 EOF 为止",
+    "输出保留两位小数"
+  ],
+  "out_of_scope": [
+    "不涉及负数开方",
+    "不需要输出每一项的值",
+    "m 可能大于实际精度能区分的项数，按公式累加即可"
+  ],
+  "hints": [
+    "第一项是 `n`，之后每次对上一项开平方：`x = sqrt(x)`",
+    "累加 `m` 次，每次先加再开方（或先加后更新，注意顺序）",
+    "用 `double`，输出 `%.2f`"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（2 项）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "单个数与 m = 1",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "小 n 大 m",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 50–500 组",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = 10000 与 1000 组",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "2 2\n",
+      "output": "3.41\n"
+    }
+  ]
+}

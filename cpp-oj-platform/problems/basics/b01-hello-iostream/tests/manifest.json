@@ -1,0 +1,62 @@
+[
+  {
+    "index": 1,
+    "name": "样例",
+    "scale": "样例（n = 4）",
+    "score": 10
+  },
+  {
+    "index": 2,
+    "name": "单元素",
+    "scale": "极小数据与负数（n ≤ 5）",
+    "score": 10
+  },
+  {
+    "index": 3,
+    "name": "正负混合",
+    "scale": "极小数据与负数（n ≤ 5）",
+    "score": 10
+  },
+  {
+    "index": 4,
+    "name": "随机 n=865",
+    "scale": "中等随机数据（n ≤ 1000）",
+    "score": 10
+  },
+  {
+    "index": 5,
+    "name": "随机 n=496",
+    "scale": "中等随机数据（n ≤ 1000）",
+    "score": 10
+  },
+  {
+    "index": 6,
+    "name": "随机 n=777",
+    "scale": "中等随机数据（n ≤ 1000）",
+    "score": 10
+  },
+  {
+    "index": 7,
+    "name": "大数防溢出",
+    "scale": "大数防溢出（总和超过 int）",
+    "score": 10
+  },
+  {
+    "index": 8,
+    "name": "大数防溢出",
+    "scale": "大数防溢出（总和超过 int）",
+    "score": 10
+  },
+  {
+    "index": 9,
+    "name": "大数防溢出",
+    "scale": "大数防溢出（总和超过 int）",
+    "score": 10
+  },
+  {
+    "index": 10,
+    "name": "最大规模",
+    "scale": "最大规模（n = 100000）",
+    "score": 10
+  }
+]

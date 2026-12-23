@@ -1,0 +1,64 @@
+{
+  "chapter": "acm",
+  "order": 13,
+  "title": "杨辉三角",
+  "difficulty": 2,
+  "tags": [
+    "多组数据",
+    "递推",
+    "二维数组"
+  ],
+  "summary": "输出杨辉三角的前 n 行，练习递推关系与格式化输出。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 30`",
+    "多组数据，每行一个整数 `n`，读到 EOF 为止",
+    "数值最大不超过 `C(29,14) = 77558760`，用 `int` 即可"
+  ],
+  "out_of_scope": [
+    "不需要输出三角形两侧的空格对齐",
+    "组与组之间不需要空行",
+    "每行末尾不要多余空格（本站比对通常不敏感）"
+  ],
+  "hints": [
+    "`a[i][0] = a[i][i] = 1`，其余 `a[i][j] = a[i-1][j-1] + a[i-1][j]`",
+    "从第 0 行开始递推，输出时按行输出",
+    "每行数字之间一个空格"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（n = 3）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与 n = 2",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "n = 5–10",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 10 组",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = 30 与多组",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "3\n",
+      "output": "1\n1 1\n1 2 1\n"
+    }
+  ]
+}

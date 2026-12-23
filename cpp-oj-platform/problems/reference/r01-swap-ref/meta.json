@@ -1,0 +1,40 @@
+{
+  "chapter": "reference",
+  "order": 1,
+  "title": "引用交换 mySwap",
+  "difficulty": 1,
+  "mode": "function",
+  "tags": ["左值引用", "swap", "函数参数"],
+  "summary": "使用左值引用 int& 实现 mySwap(int& a, int& b)，直接交换调用方的两个整数变量。",
+  "knowledge": ["左值引用作为函数形参", "引用传递与值传递的区别", "自交换（a 与 b 为同一变量）的安全性"],
+  "interface": "// 你需要实现以下函数（不要写 main）\nvoid mySwap(int& a, int& b);",
+  "forbid": [],
+  "require": [],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 10000`",
+    "`1 <= q <= 50000`",
+    "`-10^9 <= a[i] <= 10^9`，操作下标 `0 <= i, j < n`（可能出现 `i == j`）"
+  ],
+  "out_of_scope": [
+    "不需要处理空指针（引用必须绑定到合法对象）",
+    "不要求使用位运算交换，反而推荐标准的临时变量写法以避免自交换置零"
+  ],
+  "hints": [
+    "用临时变量 `int t = a; a = b; b = t;` 实现，既清晰又对 `mySwap(x, x)` 完全安全",
+    "不要用异或交换（`a ^= b; b ^= a; a ^= b;`），当 `a` 和 `b` 引用同一个变量时会把它清零"
+  ],
+  "starter_code": "void mySwap(int& a, int& b) {\n    // TODO\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（n = 5, q = 3）", "score": 10},
+    {"tests": "2-3", "scale": "边界情况（含自交换 i == j、单元素、极值）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机交换（n ≤ 200, q ≤ 1000）", "score": 10},
+    {"tests": "7-9", "scale": "较大随机交换（n ≤ 3000, q ≤ 20000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（n = 10000, q = 50000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "5 3\n10 20 30 40 50\n0 4\n1 3\n2 2\n", "output": "50 40 30 20 10\n"}
+  ]
+}

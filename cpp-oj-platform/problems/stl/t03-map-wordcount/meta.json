@@ -1,0 +1,46 @@
+{
+  "chapter": "stl",
+  "order": 3,
+  "title": "map 词频统计与 Top-K",
+  "difficulty": 3,
+  "mode": "full",
+  "tags": ["map", "string", "sort", "词频统计", "EOF"],
+  "summary": "读入若干单词直到 EOF，使用 std::map<std::string, int> 统计词频，按出现次数降序、字典序升序输出前 k 个高频词。",
+  "knowledge": ["std::map<std::string, int> 键值映射", "while (cin >> w) 读到 EOF", "将 map 转入 vector<pair<string, int>> 按值排序"],
+  "interface": "",
+  "forbid": [],
+  "require": [
+    {"pattern": "\\bmap\\b", "message": "本题考察关联容器，请使用 std::map 统计词频"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= k <= 10000`",
+    "输入总单词数不超过 `100000`，每个单词仅含可见 ASCII 字符且长度不超过 `32`",
+    "若不同单词总数不足 `k` 个，则输出全部不同单词"
+  ],
+  "out_of_scope": [
+    "区分大小写，不需要做标点清洗或大小写转换",
+    "输入保证至少包含一个单词"
+  ],
+  "hints": [
+    "使用 `map<string, int> freq; string w; while (cin >> w) ++freq[w];` 即可完成词频统计",
+    "`std::map` 内部只按键（word）升序排列，无法直接按值（count）排序；请把键值对拷贝到 `vector<pair<string, int>>` 中再用 `std::sort` 排序",
+    "输出上限为 `min(k, (int)items.size())`，避免不同单词数小于 `k` 时越界"
+  ],
+  "starter_code": "#include <algorithm>\n#include <iostream>\n#include <map>\n#include <string>\n#include <utility>\n#include <vector>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // TODO: 读入 k，循环读入单词到 EOF，用 map 统计词频并输出前 k 个\n    return 0;\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（常见词频与同频字典序）", "score": 10},
+    {"tests": "2-3", "scale": "边界情况（k 大于去重词数 / 单一单词）", "score": 10},
+    {"tests": "4-6", "scale": "中等文本（词数 ≤ 2000，含大小写区分）", "score": 10},
+    {"tests": "7-9", "scale": "较大规模（词数 ≤ 30000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（词数 = 100000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "3\napple banana apple cherry banana apple date cherry\n",
+      "output": "apple 3\nbanana 2\ncherry 2\n"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "chapter": "reference",
+  "order": 5,
+  "title": "指针引用：头插与头删链表",
+  "difficulty": 3,
+  "mode": "function",
+  "tags": ["指针引用", "链表", "new/delete", "内存检查"],
+  "summary": "使用指针引用 Node*& 替代 C 语言的二级指针 Node**，实现单链表的头插 pushFront 与头删 popFront，并通过内存泄漏检测。",
+  "knowledge": ["指针引用 Node*& 的含义与用法", "使用 new/delete 分配与释放链表节点", "空链表边界安全与防内存泄漏"],
+  "interface": "// 判题机已提前定义如下节点结构体（不要重复定义，也不要写 main）：\nstruct Node {\n    int val;\n    Node* next;\n};\n\n// 你需要实现以下两个函数：\nvoid pushFront(Node*& head, int v);\nvoid popFront(Node*& head);",
+  "forbid": [
+    {"pattern": "\\b(malloc|calloc|realloc|free)\\s*\\(", "message": "本题请使用 new / delete 管理链表节点，不要使用 malloc/calloc/realloc/free"}
+  ],
+  "require": [],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= q <= 50000`",
+    "`-10^9 <= v <= 10^9`",
+    "所有 `PRINT` 指令输出的总元素个数不超过 `100000`",
+    "判题机将检测是否发生内存泄漏、重复释放或 `new`/`delete[]` 混用"
+  ],
+  "out_of_scope": [
+    "不要在代码中重新定义 `struct Node`",
+    "对空链表调用 `popFront` 时应安全返回，不崩溃、不修改 `head`"
+  ],
+  "hints": [
+    "`pushFront` 中写 `head = new Node{v, head};` 即可一步完成新节点创建与头指针更新",
+    "`popFront` 中先判断 `if (head == nullptr) return;`，保存 `Node* old = head;`，再 `head = head->next; delete old;`",
+    "忘记 `delete old` 会直接触发判题机的内存泄漏报错"
+  ],
+  "starter_code": "// 注意：struct Node { int val; Node* next; }; 已由判题机提供，请勿重复定义\n\nvoid pushFront(Node*& head, int v) {\n    // TODO\n}\n\nvoid popFront(Node*& head) {\n    // TODO\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（PUSH / POP / PRINT 混合）", "score": 10},
+    {"tests": "2-3", "scale": "边界情况（连续空表 POP、删空再插）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机操作（q ≤ 500）", "score": 10},
+    {"tests": "7-9", "scale": "较大随机操作（q ≤ 15000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（q = 50000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "8\nPOP\nPRINT\nPUSH 10\nPUSH 20\nPUSH 30\nPRINT\nPOP\nPRINT\n",
+      "output": "EMPTY\n30 20 10\n20 10\n"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "chapter": "acm",
+  "order": 21,
+  "title": "区间合并",
+  "difficulty": 3,
+  "tags": [
+    "qsort",
+    "排序",
+    "结构体",
+    "贪心"
+  ],
+  "summary": "用 qsort 按左端点排序，再线性扫描合并所有重叠或相接的区间。",
+  "time_limit_ms": 1500,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "第一行是数据组数 `T`（`1 <= T <= 10`）",
+    "每组先给 `n`（`1 <= n <= 100000`），随后 `n` 行，每行 `l r`",
+    "`0 <= l <= r <= 10^9`",
+    "重叠或首尾相接的区间需要合并（例如 `[1,2]` 与 `[2,3]` 合并为 `[1,3]`）",
+    "输出 `Case k: 合并后区间数 总长度`，总长度用 `long long`"
+  ],
+  "out_of_scope": [
+    "区间保证 l <= r，不需要交换端点",
+    "单点区间 `[x,x]` 长度为 0",
+    "不需要输出合并后的每个区间"
+  ],
+  "hints": [
+    "定义 `typedef struct { long long l, r; } Interval;`",
+    "qsort 的比较函数先比 `l`，`l` 相同再比 `r`",
+    "排序后维护当前合并区间的 `[cur_l, cur_r]`：若下一个区间的 `l <= cur_r` 就合并，否则结算并换新区间",
+    "总长度是每个合并区间 `cur_r - cur_l` 之和"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（2 组）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与首尾相接",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "包含与嵌套",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 T = 3、n = 20",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "T = 2、n = 100000，以及边界坐标",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "2\n3\n1 3\n2 5\n7 8\n2\n1 2\n3 4\n",
+      "output": "Case 1: 2 5\nCase 2: 2 2\n"
+    }
+  ]
+}

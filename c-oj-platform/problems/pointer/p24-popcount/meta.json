@@ -1,0 +1,64 @@
+{
+  "chapter": "pointer",
+  "order": 24,
+  "title": "字节指针统计 1 的个数",
+  "difficulty": 4,
+  "tags": [
+    "指针",
+    "位运算",
+    "sizeof"
+  ],
+  "summary": "把 unsigned int 拆成字节，用 unsigned char* 逐字节统计二进制中 1 的个数。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 1000`",
+    "每个整数都是 `0` 到 `2^32 - 1` 之间的无符号整数",
+    "评测环境为 64 位 Windows + gcc，`unsigned int` 占 4 字节"
+  ],
+  "out_of_scope": [
+    "不涉及有符号数与负数",
+    "不需要考虑不同字节序对结果的影响（统计 1 的个数与字节序无关）",
+    "不需要输出二进制字符串"
+  ],
+  "hints": [
+    "`unsigned char *p = (unsigned char *)&x;` 然后用 `p[i]` 访问每个字节",
+    "字节个数用 `sizeof x`，不要硬编码 4",
+    "统计一个字节里 1 的个数：`b &= b - 1` 每次消掉最低位的 1"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（几个特殊值）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "0、全 1 与 2 的幂",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "小数值与随机 100 个数",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 200-1000 个数",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "1000 个接近全 1 的数",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "3\n0\n7\n4294967295\n",
+      "output": "0\n3\n32\n"
+    }
+  ]
+}

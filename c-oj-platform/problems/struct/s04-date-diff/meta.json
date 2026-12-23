@@ -1,0 +1,68 @@
+{
+  "chapter": "struct",
+  "order": 4,
+  "title": "两个日期相差几天",
+  "difficulty": 2,
+  "tags": [
+    "结构体",
+    "函数",
+    "闰年"
+  ],
+  "summary": "用日期结构体计算两个日期之间的天数，练习闰年判断与函数拆分。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1900 <= year <= 2100`",
+    "输入的日期都是合法日期",
+    "两个日期可以相同，也可以前后任意"
+  ],
+  "out_of_scope": [
+    "不会出现 2 月 30 日这类非法日期",
+    "不涉及时区和时间，只按日历天计算",
+    "答案不会超过 int 范围"
+  ],
+  "hints": [
+    "先写 `int is_leap(int y)`：能被 4 整除且不能被 100 整除，或者能被 400 整除",
+    "再写 `int days_in_month(int y, int m)`，二月按闰年返回 28 或 29",
+    "把日期换算成「从 1900-01-01 起的天数」，两个天数相减取绝对值即可"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（跨一年）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "同一天与相邻一天",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "闰年 2 月 29 日附近",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "1900-2100 之间的随机日期",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "跨 200 年的大跨度日期",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "2020 1 1 2020 12 31\n",
+      "output": "365\n"
+    },
+    {
+      "input": "2024 2 28 2024 3 1\n",
+      "output": "2\n"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C-OJ · C 语言知识点题库</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234f46e5'/><text x='32' y='44' font-size='36' font-family='monospace' text-anchor='middle' fill='white'>C</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">C</div>
+    <div class="brand-text">
+      <h1>C-OJ</h1>
+      <p>C 语言 · 按知识点刷题</p>
+    </div>
+  </div>
+
+  <div class="topstats" id="topstats"></div>
+
+  <div class="topactions">
+    <button id="openSolutions" class="mini-btn" title="查看 ACM 经典十题题解">ACM 题解</button>
+    <label class="search">
+      <span class="search-icon">⌕</span>
+      <input id="search" type="search" placeholder="搜索题目 / 标签 / 编号" autocomplete="off">
+    </label>
+    <button id="themeToggle" class="icon-btn" title="切换深浅色主题" aria-label="切换主题">◐</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-scroll">
+      <div class="sidebar-block">
+        <div class="sidebar-title">学习进度</div>
+        <div id="chapterProgress"></div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-title-row">
+          <span class="sidebar-title">题目列表</span>
+          <div class="filters" id="filters">
+            <button class="chip active" data-filter="all">全部</button>
+            <button class="chip" data-filter="todo">未通过</button>
+            <button class="chip" data-filter="done">已通过</button>
+          </div>
+        </div>
+        <div id="chapterList"></div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      <span id="gccInfo">判题机：gcc</span>
+      <button id="resetProgress" class="link-btn" title="清空本机所有做题记录">重置进度</button>
+    </div>
+  </aside>
+
+  <section class="main" id="main">
+    <div class="welcome" id="welcome">
+      <div class="welcome-card">
+        <div class="welcome-badge">C · 结构体 / 指针 / 链表 / ACM 经典</div>
+        <h2>按知识点排列的 C 语言题库</h2>
+        <p><span id="totalProblemCount">55</span> 道题，每个知识点由浅入深；每道题都明确写出<strong>数据范围</strong>与<strong>测试点构成</strong>，
+           并列出<em>本题不考察</em>的边界情况，让你把注意力放在知识点本身。</p>
+        <div class="welcome-stats" id="welcomeStats"></div>
+        <p class="welcome-hint">从左侧选一道题开始。代码只保存在本机，提交后逐测试点判题。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

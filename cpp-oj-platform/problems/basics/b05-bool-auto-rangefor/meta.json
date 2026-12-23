@@ -1,0 +1,44 @@
+{
+  "chapter": "basics",
+  "order": 5,
+  "title": "bool、auto 与范围 for：素数统计",
+  "difficulty": 2,
+  "mode": "full",
+  "tags": ["bool", "auto", "范围for", "素数"],
+  "summary": "编写 bool isPrime(int x)，使用 auto 与范围 for 遍历序列，统计素数个数并找出最大素数。",
+  "knowledge": ["C++ 内置 bool 类型与 true/false", "auto 自动类型推导", "范围 for 循环 for (auto x : arr)"],
+  "interface": "",
+  "forbid": [],
+  "require": [
+    {"pattern": "\\bfor\\s*\\([^;:]+:[^;]+\\)", "message": "请使用范围 for 循环（例如 for (auto x : a)）遍历数组"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 50000`",
+    "`-1000000 <= a[i] <= 1000000`",
+    "负数、0 和 1 都不是素数"
+  ],
+  "out_of_scope": [
+    "输入可能包含重复素数，计数时按出现次数全部计入",
+    "不要求使用线性筛，试除法判素数即可在时限内通过"
+  ],
+  "hints": [
+    "`isPrime(int x)` 先特判 `if (x < 2) return false;`，再用 `for (int d = 2; d <= x / d; ++d)` 检查整除",
+    "用 `vector<int> a(n);` 读入后，用 `for (auto x : a)` 遍历并统计素数个数和最大值",
+    "如果没有找到任何素数，输出 `0 none`"
+  ],
+  "starter_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nbool isPrime(int x) {\n    // TODO\n    return false;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (auto& x : a) {\n        cin >> x;\n    }\n    \n    return 0;\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（含素数与非素数）", "score": 10},
+    {"tests": "2-3", "scale": "边界情况（无素数、含负数/0/1/2）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机数据（n ≤ 1000）", "score": 10},
+    {"tests": "7-9", "scale": "大数值与密集素数（n ≤ 20000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（n = 50000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "6\n-3 1 2 4 17 15\n", "output": "2 17\n"},
+    {"input": "4\n-5 0 1 9\n", "output": "0 none\n"}
+  ]
+}

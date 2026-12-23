@@ -1,0 +1,62 @@
+[
+  {
+    "index": 1,
+    "name": "样例",
+    "scale": "样例（1 到 3）",
+    "score": 10
+  },
+  {
+    "index": 2,
+    "name": "m > n",
+    "scale": "m > n 与单点区间",
+    "score": 10
+  },
+  {
+    "index": 3,
+    "name": "包含 0",
+    "scale": "m > n 与单点区间",
+    "score": 10
+  },
+  {
+    "index": 4,
+    "name": "随机 50 组",
+    "scale": "随机 50 组",
+    "score": 10
+  },
+  {
+    "index": 5,
+    "name": "随机 50 组",
+    "scale": "随机 50 组",
+    "score": 10
+  },
+  {
+    "index": 6,
+    "name": "随机 50 组",
+    "scale": "随机 50 组",
+    "score": 10
+  },
+  {
+    "index": 7,
+    "name": "随机 500 组",
+    "scale": "随机 500 组",
+    "score": 10
+  },
+  {
+    "index": 8,
+    "name": "随机 500 组（二）",
+    "scale": "随机 500 组",
+    "score": 10
+  },
+  {
+    "index": 9,
+    "name": "1000 组",
+    "scale": "随机 500 组",
+    "score": 10
+  },
+  {
+    "index": 10,
+    "name": "全区间",
+    "scale": "1000 组与全区间",
+    "score": 10
+  }
+]

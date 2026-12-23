@@ -1,0 +1,65 @@
+{
+  "chapter": "pointer",
+  "order": 25,
+  "title": "双指针合并有序数组",
+  "difficulty": 4,
+  "tags": [
+    "指针",
+    "双指针",
+    "归并"
+  ],
+  "summary": "用两个指针分别扫描两个有序数组，线性时间完成合并。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n, m <= 20000`",
+    "两个数组都按非递减顺序给出",
+    "`-10^9 <= a[i] <= 10^9`",
+    "合并结果长度为 n + m"
+  ],
+  "out_of_scope": [
+    "两个数组都不会为空",
+    "不需要去重，重复元素按原样保留",
+    "不要求原地合并，可以申请新数组"
+  ],
+  "hints": [
+    "`int *i = a, *j = b, *k = result;`",
+    "比较 `*i` 和 `*j`，把小的放进结果并移动对应指针",
+    "某个数组先走完时，把另一个数组剩下的元素依次复制过去"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（3 + 3）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "单元素与全部相同",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "随机 20 + 30",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "10000 + 10000",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "20000 + 20000",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "3 3\n1 3 5\n2 4 6\n",
+      "output": "1 2 3 4 5 6\n"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "chapter": "acm",
+  "order": 8,
+  "title": "素数判定",
+  "difficulty": 2,
+  "tags": [
+    "多组数据",
+    "素数",
+    "数论"
+  ],
+  "summary": "判断区间内所有 n 使 n²+n+41 是否都为素数，经典表达式素数题。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`-39 <= x < y <= 50`",
+    "对区间 `[x, y]` 内的每个整数 `n`，计算 `n^2 + n + 41`",
+    "每组输出 `OK`（全部为素数）或 `Sorry`（存在合数）",
+    "数据组数不超过 `100`，读到 EOF 为止"
+  ],
+  "out_of_scope": [
+    "表达式的结果保证为正数",
+    "不需要输出具体是哪个 n 不满足",
+    "x 严格小于 y，区间至少包含两个整数"
+  ],
+  "hints": [
+    "写一个 `is_prime(long long v)`，从 2 试除到 `sqrt(v)` 即可",
+    "注意 2 是素数，1 和小于 1 的数不是素数",
+    "`n = 40` 时表达式等于 `41^2`，是合数——这是本题的经典陷阱"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（0–39 全素数）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "40 以上的合数",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "负区间",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机区间",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "边界与 100 组",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "0 39\n40 41\n",
+      "output": "OK\nSorry\n"
+    }
+  ]
+}

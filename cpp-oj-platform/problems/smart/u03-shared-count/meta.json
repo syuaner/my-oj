@@ -1,0 +1,54 @@
+{
+  "chapter": "smart",
+  "order": 3,
+  "title": "shared_ptr 引用计数模拟",
+  "difficulty": 3,
+  "mode": "full",
+  "tags": ["shared_ptr", "make_shared", "use_count", "引用计数"],
+  "summary": "维护 m 个 std::shared_ptr<int> 槽位，模拟创建、共享拷贝、重置与引用计数/值查询。",
+  "knowledge": [
+    "std::shared_ptr 共享所有权与控制块引用计数",
+    "std::make_shared<int>(v) 创建共享对象",
+    "赋值拷贝增加计数、reset() 减少计数并在归零时释放",
+    "use_count() 与判空检查"
+  ],
+  "interface": "",
+  "forbid": [
+    {"pattern": "\\bnew\\b", "message": "本题考察智能指针，请使用 std::make_shared，不要直接使用 new"},
+    {"pattern": "\\bdelete\\b", "message": "本题由 std::shared_ptr 自动释放内存，不要手动写 delete"}
+  ],
+  "require": [
+    {"pattern": "\\bmake_shared\\b", "message": "请使用 std::make_shared 创建共享对象"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= m <= 1000`",
+    "`1 <= q <= 100000`",
+    "`0 <= i, dst, src < m`，`-1000000000 <= v <= 1000000000`"
+  ],
+  "out_of_scope": [
+    "所有槽位下标保证合法",
+    "允许 `COPY i i`（自拷贝）或从空槽位拷贝，按 `slots[dst] = slots[src]` 语义执行即可"
+  ],
+  "hints": [
+    "用 `std::vector<std::shared_ptr<int>> slots(m);` 初始化 $m$ 个空槽位",
+    "`CREATE i v` 执行 `slots[i] = std::make_shared<int>(v);`；原指向对象的引用计数会自动减 1",
+    "`COUNT i` 直接输出 `slots[i].use_count()`（空指针返回 0）；`VAL i` 先判空，非空输出 `*slots[i]`，空则输出 `NULL`"
+  ],
+  "starter_code": "#include <iostream>\n#include <memory>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // TODO: 维护 m 个 std::shared_ptr<int> 槽位并处理命令\n    return 0;\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（m = 3, q = 10）", "score": 10},
+    {"tests": "2-3", "scale": "空槽位、自拷贝与覆盖（q ≤ 40）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机操作（m ≤ 50, q ≤ 3000）", "score": 10},
+    {"tests": "7-9", "scale": "大规模引用传递（m ≤ 500, q ≤ 40000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（m = 1000, q = 100000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "3 10\nCREATE 0 42\nCOPY 1 0\nCOUNT 0\nCOUNT 2\nVAL 1\nVAL 2\nRESET 0\nCOUNT 1\nCOPY 2 1\nCOUNT 2\n",
+      "output": "2\n0\n42\nNULL\n1\n2\n"
+    }
+  ]
+}

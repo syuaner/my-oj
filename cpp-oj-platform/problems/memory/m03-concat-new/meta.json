@@ -1,0 +1,44 @@
+{
+  "chapter": "memory",
+  "order": 3,
+  "title": "动态拼接 C 字符串",
+  "difficulty": 2,
+  "mode": "function",
+  "tags": ["new[]", "C字符串", "内存管理", "内存检查"],
+  "summary": "实现 concatNew，使用 new char[...] 动态分配缓冲区并拼接两个 C 字符串。",
+  "knowledge": ["strlen 与字符串长度计算", "结尾空字符 '\\0' 预留", "new char[] 与调用方 delete[] 所有权约定"],
+  "interface": "// 你需要实现以下函数（不要写 main）\nchar* concatNew(const char* a, const char* b);",
+  "forbid": [
+    {"pattern": "\\bstring\\b", "message": "本题考察原始 char 数组与 new[]，请不要使用 std::string"},
+    {"pattern": "\\b(malloc|calloc|realloc|free)\\s*\\(", "message": "本题考察 C++ 动态内存，请使用 new[]，不要使用 malloc/calloc/realloc/free"}
+  ],
+  "require": [],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= T <= 50`",
+    "单个字符串长度 `0 <= |a|, |b| <= 4000`",
+    "字符串仅包含可见 ASCII 字符或为空串",
+    "判题机将调用 `delete[]` 释放你的返回值，并检查是否存在内存泄漏或非 `new[]` 分配"
+  ],
+  "out_of_scope": [
+    "输入指针 `a` 和 `b` 保证不为 `nullptr` 且以 `'\\0'` 结尾",
+    "不需要处理非 ASCII 多字节编码"
+  ],
+  "hints": [
+    "可用 `<cstring>` 中的 `std::strlen` 分别求 `la = strlen(a)` 和 `lb = strlen(b)`，然后分配 `new char[la + lb + 1]`",
+    "别忘了在下标 `la + lb` 处写入结束符 `'\\0'`，且不要用 `new char` 以外的方式分配"
+  ],
+  "starter_code": "#include <cstring>\n\nchar* concatNew(const char* a, const char* b) {\n    // TODO: 用 new char[...] 分配足够空间并拼接 a 和 b\n    return nullptr;\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（含空串）", "score": 10},
+    {"tests": "2-3", "scale": "空串与单字符边界", "score": 10},
+    {"tests": "4-6", "scale": "多组中等长度随机串（T ≤ 20）", "score": 10},
+    {"tests": "7-9", "scale": "较长字符串拼接（长度 ≤ 5000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（T = 50，长串）", "score": 10}
+  ],
+  "samples": [
+    {"input": "3\nhello_\nworld\n\ncpp\nabc\n\n", "output": "[hello_world]\n[cpp]\n[abc]\n"}
+  ]
+}

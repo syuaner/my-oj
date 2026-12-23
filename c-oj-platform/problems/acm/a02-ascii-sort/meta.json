@@ -1,0 +1,66 @@
+{
+  "chapter": "acm",
+  "order": 2,
+  "title": "ASCII 码排序",
+  "difficulty": 1,
+  "tags": [
+    "多组数据",
+    "排序",
+    "字符"
+  ],
+  "summary": "每行三个字符，按 ASCII 码从小到大输出，练习字符比较与交换。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "每行三个可见字符，用空格分隔",
+    "字符取自字母、数字和常见标点，不含空格",
+    "输入行数在 `1` 到 `1000` 之间，读到 EOF 为止",
+    "按 ASCII 码升序输出（大写字母在小写字母之前）"
+  ],
+  "out_of_scope": [
+    "不会出现中文等多字节字符",
+    "不会出现空行",
+    "字符可以重复",
+    "不需要去重"
+  ],
+  "hints": [
+    "用 `while (scanf(\" %c %c %c\", &a, &b, &c) == 3)` 读取，注意格式串开头的空格",
+    "`%c` 不会跳过空白字符，前面加空格才能跳过换行",
+    "三个字符两两比较交换即可，或者先存进数组再排序"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（两行）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "大小写与数字",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "重复字符",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "标点符号",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "500–1000 行随机字符",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "q w e\nA B C\n",
+      "output": "e q w\nA B C\n"
+    }
+  ]
+}

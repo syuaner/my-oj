@@ -1,0 +1,67 @@
+{
+  "chapter": "struct",
+  "order": 8,
+  "title": "成绩修改与统计",
+  "difficulty": 3,
+  "tags": [
+    "结构体",
+    "结构体指针",
+    "更新",
+    "统计"
+  ],
+  "summary": "用结构体指针查找学生，支持改分与查询，最后统计平均分和第一名。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n, m <= 5000`",
+    "学号互不相同，范围是 `1` 到 `10^9`",
+    "姓名只含英文字母，长度不超过 19",
+    "`0 <= 成绩 <= 100`",
+    "操作 `U id x` 与 `Q id` 中的 id 一定存在"
+  ],
+  "out_of_scope": [
+    "不会查询不存在的学号",
+    "不需要处理插入或删除学生",
+    "平均分保留两位小数，末尾补 0"
+  ],
+  "hints": [
+    "写一个 `Student *find(Student *arr, int n, int id)`，返回指向该学生的指针",
+    "拿到指针后直接 `p->score = x` 就能改到原数组，不需要返回新结构体",
+    "第一名：分数最高，分数相同取学号最小的；平均分用 `double` 累加"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（3 名学生）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = m = 1 只查询",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "n、m ≤ 20 的随机数据",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "n = m = 1000 的随机数据",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = m = 5000，包含大量修改",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "3\n101 Amy 90\n102 Bob 80\n103 Cid 70\n4\nQ 102\nU 102 95\nQ 101\nU 103 100\n",
+      "output": "80\n90\n95.00\nCid\n"
+    }
+  ]
+}

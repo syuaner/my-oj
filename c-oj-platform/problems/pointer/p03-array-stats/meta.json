@@ -1,0 +1,64 @@
+{
+  "chapter": "pointer",
+  "order": 3,
+  "title": "用指针遍历数组",
+  "difficulty": 1,
+  "tags": [
+    "指针",
+    "指针算术",
+    "数组"
+  ],
+  "summary": "只用一个指针从头走到尾，求数组的和、最大值和最小值。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 1000`",
+    "`-10^6 <= a[i] <= 10^6`",
+    "和可能超过 int 范围，请用 long long"
+  ],
+  "out_of_scope": [
+    "n 不会为 0",
+    "数组元素可以是负数",
+    "不需要输出具体下标"
+  ],
+  "hints": [
+    "`for (const int *p = a; p < a + n; p++)` 就是最典型的指针遍历",
+    "最大值和最小值可以初始化为 `*a`",
+    "和用 `long long` 累加，避免 n × 10^6 接近 int 上限"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（n = 5）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与全负数",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "n ≤ 20 的随机数据",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "n ≤ 500 的随机数据",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = 1000 且元素接近 ±10^6",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "5\n1 2 3 4 5\n",
+      "output": "15 5 1\n"
+    }
+  ]
+}

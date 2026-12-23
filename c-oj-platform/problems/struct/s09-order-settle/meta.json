@@ -1,0 +1,67 @@
+{
+  "chapter": "struct",
+  "order": 9,
+  "title": "订单结算（嵌套结构体）",
+  "difficulty": 4,
+  "tags": [
+    "结构体",
+    "嵌套结构体",
+    "排序",
+    "模拟"
+  ],
+  "summary": "订单里含商品数组，先算总额再按阶梯优惠结算，最后排序输出。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 1000`，订单编号互不相同",
+    "每单商品数 `1 <= m <= 50`",
+    "`1 <= 单价 <= 1000`，`1 <= 数量 <= 100`",
+    "商品名只含小写字母，长度不超过 19",
+    "订单总额不会超过 int 范围"
+  ],
+  "out_of_scope": [
+    "优惠规则只有三档，不需要处理叠加或四舍五入",
+    "输入保证每个订单至少一件商品",
+    "不需要输出商品明细，只输出订单编号与应付金额"
+  ],
+  "hints": [
+    "嵌套结构体：`typedef struct { char name[20]; int price, qty; } Item;`，订单里放 `Item items[50]`",
+    "先累加 `price * qty` 得到总额，再按规则算减免：满 500 减 50，满 200 减 20",
+    "排序规则：应付金额降序，金额相同按订单编号升序"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（2 个订单）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 且未达到优惠门槛",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "恰好 200 元与恰好 500 元",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "n ≤ 200 的随机订单",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = 1000、每单 50 件商品的最大规模",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "2\n1 2\napple 100 3\npen 20 2\n2 1\nbook 600 1\n",
+      "output": "2 550\n1 320\n"
+    }
+  ]
+}

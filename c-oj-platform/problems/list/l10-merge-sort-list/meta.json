@@ -1,0 +1,66 @@
+{
+  "chapter": "list",
+  "order": 10,
+  "title": "链表归并排序",
+  "difficulty": 5,
+  "tags": [
+    "链表",
+    "归并排序",
+    "递归",
+    "快慢指针"
+  ],
+  "summary": "在链表上做归并排序：快慢指针找中点、递归排序、再合并。",
+  "time_limit_ms": 2000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 20000`",
+    "`-10^9 <= a[i] <= 10^9`",
+    "要求时间复杂度 O(n log n)，不能使用插入排序",
+    "数据中包含完全逆序的测试点"
+  ],
+  "out_of_scope": [
+    "不要求稳定排序",
+    "不需要处理环",
+    "不需要输出中间过程"
+  ],
+  "hints": [
+    "用快慢指针把链表从中间断开：`slow->next = NULL`",
+    "递归排序左右两半，再调用已经写过的 `merge` 合并",
+    "注意递归终止条件：空链表或单结点直接返回"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（n = 6）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与 n = 2",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "n ≤ 20 的随机数据",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "n = 10000 的随机数据",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = 20000 的逆序 / 随机数据",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "6\n3 1 4 1 5 9\n",
+      "output": "1 1 3 4 5 9\n"
+    }
+  ]
+}

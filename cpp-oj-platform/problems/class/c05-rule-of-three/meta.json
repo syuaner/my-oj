@@ -1,0 +1,46 @@
+{
+  "chapter": "class",
+  "order": 5,
+  "title": "三法则：深拷贝动态数组",
+  "difficulty": 4,
+  "mode": "function",
+  "tags": ["class", "三法则", "深拷贝", "拷贝赋值", "自赋值", "内存检查"],
+  "summary": "实现拥有动态内存的 IntArray 类，完整编写拷贝构造、拷贝赋值（含自赋值安全）与析构函数。",
+  "knowledge": ["三法则（析构、拷贝构造、拷贝赋值）", "深拷贝与浅拷贝的区别", "自赋值检测 if (this == &other) return *this;", "const 与非 const 重载 at()"],
+  "interface": "// 你需要实现以下类（不要写 main）\nclass IntArray {\npublic:\n    explicit IntArray(int n = 0);\n    IntArray(const IntArray& other);\n    IntArray& operator=(const IntArray& other);\n    ~IntArray();\n    int size() const;\n    int& at(int i);\n    const int& at(int i) const;\n};",
+  "forbid": [
+    {"pattern": "\\bvector\\b", "message": "本题考察手写动态内存与三法则，请不要使用 std::vector"},
+    {"pattern": "\\b(malloc|calloc|realloc|free)\\s*\\(", "message": "本题考察 C++ 动态内存，请使用 new[] / delete[]，不要使用 malloc/calloc/realloc/free"}
+  ],
+  "require": [
+    {"pattern": "\\bclass\\s+IntArray\\b", "message": "请使用 class 定义 IntArray 类"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= Q <= 2000`",
+    "`0 <= n <= 1000`",
+    "`-1000000 <= val <= 1000000`",
+    "判题机将测试拷贝后修改原数组互不影响、自赋值 `a = a` 以及结束时零内存泄漏"
+  ],
+  "out_of_scope": [
+    "`at(i)` 保证下标 `0 <= i < size()`，无需抛出越界异常",
+    "不要求实现移动构造与移动赋值（五法则在后续章节学习）"
+  ],
+  "hints": [
+    "构造函数 `IntArray(int n)` 使用 `n > 0 ? new int[n]{} : nullptr`，确保所有元素初始化为 `0`",
+    "拷贝赋值运算符必须先判断 `if (this == &other) return *this;`，否则先 `delete[] data_` 会把自己的数据删掉！"
+  ],
+  "starter_code": "class IntArray {\npublic:\n    explicit IntArray(int n = 0) : data_(n > 0 ? new int[n]{} : nullptr), n_(n) {}\n\n    IntArray(const IntArray& other) : data_(nullptr), n_(0) {\n        // TODO: 深拷贝\n    }\n\n    IntArray& operator=(const IntArray& other) {\n        // TODO: 处理自赋值，释放旧内存并深拷贝\n        return *this;\n    }\n\n    ~IntArray() {\n        // TODO\n    }\n\n    int size() const { return n_; }\n    int& at(int i) { return data_[i]; }\n    const int& at(int i) const { return data_[i]; }\n\nprivate:\n    int* data_;\n    int n_;\n};\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（构造、深拷贝、自赋值）", "score": 10},
+    {"tests": "2-3", "scale": "空数组（n=0）与高频自赋值边界", "score": 10},
+    {"tests": "4-6", "scale": "中等随机操作（Q ≤ 300）", "score": 10},
+    {"tests": "7-9", "scale": "较大随机操作（Q ≤ 1200）", "score": 10},
+    {"tests": "10", "scale": "最大规模（Q = 2000，n ≤ 1000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "10\nMAKE 0 3\nSET 0 0 10\nSET 0 2 30\nCOPY 1 0\nSET 0 0 99\nDUMP 0\nDUMP 1\nASSIGN 1 1\nDUMP 1\nASSIGN 1 0\n", "output": "99 0 30\n10 0 30\n10 0 30\n"}
+  ]
+}

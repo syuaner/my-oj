@@ -1,0 +1,65 @@
+{
+  "chapter": "acm",
+  "order": 11,
+  "title": "绝对值排序",
+  "difficulty": 2,
+  "tags": [
+    "多组数据",
+    "排序",
+    "绝对值"
+  ],
+  "summary": "按绝对值从大到小排序；绝对值相同的按数值从大到小。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "多组数据，每组先给整数 `n`，`n = 0` 表示输入结束",
+    "`1 <= n <= 100`，`-10000 <= a[i] <= 10000`",
+    "组数不超过 `100`",
+    "按绝对值降序；绝对值相同时按数值降序"
+  ],
+  "out_of_scope": [
+    "不会出现 n < 0",
+    "结束标记 0 不属于任何一组",
+    "不需要去重"
+  ],
+  "hints": [
+    "比较函数里先比 `abs(a)` 与 `abs(b)`，降序写 `abs(b) - abs(a)`",
+    "绝对值相等时再比原值：`b - a`",
+    "注意 `abs(INT_MIN)` 会溢出，但本题范围很小，不会遇到"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（2 组）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与绝对值相同",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "含 0 与负数",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 20 组",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "100 组 × n = 100 与边界值",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "3 -1 -2 3\n4 1 -1 2 -2\n0\n",
+      "output": "3 -2 -1\n2 -2 1 -1\n"
+    }
+  ]
+}

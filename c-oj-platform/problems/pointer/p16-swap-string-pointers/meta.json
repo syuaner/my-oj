@@ -1,0 +1,64 @@
+{
+  "chapter": "pointer",
+  "order": 16,
+  "title": "用二级指针交换字符串",
+  "difficulty": 3,
+  "tags": [
+    "指针",
+    "二级指针",
+    "指针数组"
+  ],
+  "summary": "只交换 char* 指针就能重排单词顺序，体会二级指针的作用。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 2000`，`1 <= m <= 2000`",
+    "单词只含小写字母，长度不超过 20",
+    "操作 `i j` 的下标从 1 开始，且 `1 <= i, j <= n`"
+  ],
+  "out_of_scope": [
+    "不需要处理越界下标",
+    "i 可以等于 j，此时相当于没有变化",
+    "不需要输出操作过程"
+  ],
+  "hints": [
+    "`char **words` 里每个元素是一个 `char *`",
+    "`void swap_ptr(char **a, char **b)` 交换的是两个 `char *` 的值",
+    "调用 `swap_ptr(&words[i], &words[j])`，注意取地址得到 `char **`"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（两次交换）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与 i = j",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "n、m ≤ 20 的随机操作",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "n = m = 1000 的随机操作",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = m = 2000 的随机操作",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "3\none\ntwo\nthree\n2\n1 3\n2 3\n",
+      "output": "three\none\ntwo\n"
+    }
+  ]
+}

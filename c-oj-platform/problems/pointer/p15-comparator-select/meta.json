@@ -1,0 +1,67 @@
+{
+  "chapter": "pointer",
+  "order": 15,
+  "title": "按关键字选择比较器",
+  "difficulty": 4,
+  "tags": [
+    "指针",
+    "函数指针",
+    "qsort",
+    "排序"
+  ],
+  "summary": "准备三个比较函数，根据用户选择的 key 用函数指针挑一个交给 qsort。",
+  "time_limit_ms": 1500,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 20000`",
+    "姓名只含小写字母，长度不超过 10，且互不相同",
+    "`0 <= score <= 750`",
+    "`1 <= age <= 100`",
+    "`key` 只会是 `1`、`2`、`3`"
+  ],
+  "out_of_scope": [
+    "姓名互不相同，因此三种排序结果都唯一",
+    "不需要处理多个关键字相同的情况（姓名已保证不同）",
+    "key = 3 时只按姓名升序"
+  ],
+  "hints": [
+    "三个比较函数签名完全相同：`int cmp_x(const void *, const void *)`",
+    "`int (*cmp)(const void *, const void *) = key == 1 ? cmp_score : ...;`",
+    "key = 1：分数降序；key = 2：年龄升序；key = 3：姓名升序；后两个都比较姓名收尾"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（key = 1）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与三种 key 的小数据",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "n ≤ 50 的随机数据",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "n = 10000 的随机数据",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = 20000 的随机数据",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "3\namy 600 20\nbob 700 19\ncid 600 18\n1\n",
+      "output": "bob 700 19\namy 600 20\ncid 600 18\n"
+    }
+  ]
+}

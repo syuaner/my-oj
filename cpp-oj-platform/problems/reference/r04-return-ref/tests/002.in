@@ -1,0 +1,7 @@
+1 5
+-10
+ADD -5 3
+INCMAX 20
+ADD 1 5
+ZERO
+SET 0 42

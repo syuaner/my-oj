@@ -1,0 +1,65 @@
+{
+  "chapter": "struct",
+  "order": 5,
+  "title": "按学号查姓名",
+  "difficulty": 2,
+  "tags": [
+    "结构体",
+    "查找",
+    "指针参数"
+  ],
+  "summary": "把学号与姓名存进结构体数组，按学号查询姓名。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n, q <= 2000`",
+    "学号互不相同，范围是 `1` 到 `10^9`",
+    "姓名只含大小写英文字母，长度不超过 19",
+    "被查询的学号可能不存在"
+  ],
+  "out_of_scope": [
+    "保证初始学号不重复",
+    "不需要按学号排序，顺序查找即可",
+    "查询数量 q 与 n 同量级，O(nq) 可以接受"
+  ],
+  "hints": [
+    "定义 `typedef struct { int id; char name[20]; } Student;`",
+    "把查找写成一个函数，例如 `const char *find_name(const Student *arr, int n, int id)`",
+    "找不到时返回 `NULL`，调用处判断后输出 `NOT FOUND`"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（n = 3）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = q = 1（查不到 / 查得到）",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "n、q ≤ 20 的随机数据",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "n、q = 1000 与 2000 的随机数据",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n、q = 2000（全部命中）",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "3\n1001 Amy\n1002 Bob\n1003 Cid\n4\n1002\n9999\n1001\n1003\n",
+      "output": "Bob\nNOT FOUND\nAmy\nCid\n"
+    }
+  ]
+}

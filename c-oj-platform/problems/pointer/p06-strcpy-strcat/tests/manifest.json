@@ -1,0 +1,62 @@
+[
+  {
+    "index": 1,
+    "name": "样例",
+    "scale": "样例（abc + de）",
+    "score": 10
+  },
+  {
+    "index": 2,
+    "name": "单字符",
+    "scale": "单字符与长单词",
+    "score": 10
+  },
+  {
+    "index": 3,
+    "name": "相同单词",
+    "scale": "单字符与长单词",
+    "score": 10
+  },
+  {
+    "index": 4,
+    "name": "随机单词",
+    "scale": "随机单词组合",
+    "score": 10
+  },
+  {
+    "index": 5,
+    "name": "随机单词",
+    "scale": "随机单词组合",
+    "score": 10
+  },
+  {
+    "index": 6,
+    "name": "随机单词",
+    "scale": "随机单词组合",
+    "score": 10
+  },
+  {
+    "index": 7,
+    "name": "随机单词",
+    "scale": "长度 100 的两个单词",
+    "score": 10
+  },
+  {
+    "index": 8,
+    "name": "长度 100",
+    "scale": "长度 100 的两个单词",
+    "score": 10
+  },
+  {
+    "index": 9,
+    "name": "长度 100 相同",
+    "scale": "长度 100 的两个单词",
+    "score": 10
+  },
+  {
+    "index": 10,
+    "name": "一长一短",
+    "scale": "长度 100 且内容相同的单词",
+    "score": 10
+  }
+]

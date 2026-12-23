@@ -1,0 +1,65 @@
+{
+  "chapter": "list",
+  "order": 1,
+  "title": "排队顺序（数组模拟链表）",
+  "difficulty": 2,
+  "tags": [
+    "链表",
+    "数组模拟",
+    "遍历"
+  ],
+  "summary": "每个人只记得自己后面是谁，从队首一路走下去，输出整条队伍。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 20000`",
+    "队首编号 `h` 在 `1` 到 `n` 之间",
+    "`next[i]` 表示排在 i 后面的人，`0` 表示没有人",
+    "保证从 h 出发能恰好访问每个编号一次"
+  ],
+  "out_of_scope": [
+    "不需要处理环",
+    "不需要处理多人同时记得同一个后继的情况",
+    "不需要真正 malloc，用 next 数组即可"
+  ],
+  "hints": [
+    "`int next[20005];`，读入时直接存后继",
+    "从 `cur = h` 开始，`while (cur != 0) { 输出 cur; cur = next[cur]; }`",
+    "这类「数组模拟链表」在竞赛中比指针版更快，也不容易出错"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（5 人）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与两人队伍",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "随机 20 人",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 10000 人",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "随机 20000 人",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "5 3\n1 0\n2 4\n3 2\n4 5\n5 1\n",
+      "output": "3 2 4 5 1\n"
+    }
+  ]
+}

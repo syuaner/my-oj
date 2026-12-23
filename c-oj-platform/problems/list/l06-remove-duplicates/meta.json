@@ -1,0 +1,65 @@
+{
+  "chapter": "list",
+  "order": 6,
+  "title": "删除有序链表中的重复元素",
+  "difficulty": 3,
+  "tags": [
+    "链表",
+    "去重",
+    "指针操作"
+  ],
+  "summary": "有序链表中重复值相邻，用 next 指针就地跳过重复结点。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 20000`",
+    "链表按非递减顺序给出",
+    "每个重复值只保留一个",
+    "`-10^9 <= a[i] <= 10^9`"
+  ],
+  "out_of_scope": [
+    "链表已经有序，不需要自己排序",
+    "不需要处理无序链表去重",
+    "不需要保持重复元素之间的其他信息"
+  ],
+  "hints": [
+    "从 `p = head` 开始，比较 `p->val` 和 `p->next->val`",
+    "相同就 `q = p->next; p->next = q->next; free(q);`，不要移动 p",
+    "不同才 `p = p->next`"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（7 个结点）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与全部相同",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "少量重复",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "10000 个结点（大量重复）",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "20000 个结点（大量重复）",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "7\n1 1 2 3 3 3 4\n",
+      "output": "1 2 3 4\n"
+    }
+  ]
+}

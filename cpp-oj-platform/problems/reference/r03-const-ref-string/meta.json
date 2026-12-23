@@ -1,0 +1,43 @@
+{
+  "chapter": "reference",
+  "order": 3,
+  "title": "const 引用与原地修改字符串",
+  "difficulty": 2,
+  "mode": "function",
+  "tags": ["const引用", "左值引用", "std::string"],
+  "summary": "实现只读统计元音的 countVowels(const std::string&) 与原地转大写的 toUpperInPlace(std::string&)。",
+  "knowledge": ["const std::string& 避免大对象拷贝并保证只读", "std::string& 原地修改实参", "const 引用可绑定临时对象而普通引用不行"],
+  "interface": "// 你需要实现以下两个函数（不要写 main）\nint countVowels(const std::string& s);\nvoid toUpperInPlace(std::string& s);",
+  "forbid": [],
+  "require": [],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= T <= 200`，每行字符串长度 `1 <= |s| <= 20000`，所有字符串总长度 `<= 200000`",
+    "字符串仅包含可见 ASCII 字符与普通空格，且首尾无空格",
+    "元音字母定义为 `a, e, i, o, u, A, E, I, O, U`（不含 `y`/`Y`）"
+  ],
+  "out_of_scope": [
+    "不考察空行或非 ASCII 字符"
+  ],
+  "hints": [
+    "`countVowels` 只读不改，形参用 `const std::string& s`，既避免整串拷贝又能接受常量或临时字符串",
+    "`toUpperInPlace` 需要修改原字符串，形参用非 const 引用 `std::string& s`，配合 `for (char& ch : s)` 原地修改",
+    "调用 `std::toupper` 时建议先转 `static_cast<unsigned char>(ch)`"
+  ],
+  "starter_code": "#include <cctype>\n#include <string>\n\nint countVowels(const std::string& s) {\n    // TODO\n    return 0;\n}\n\nvoid toUpperInPlace(std::string& s) {\n    // TODO\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（2 行字符串）", "score": 10},
+    {"tests": "2-3", "scale": "边界情况（无元音、全元音、纯符号与数字）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机文本（总长度 ≤ 5000）", "score": 10},
+    {"tests": "7-9", "scale": "长字符串测试（总长度 ≤ 80000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（总长度 = 200000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "2\nHello C++ World!\nAEIOU aeiou 123\n",
+      "output": "3\nHELLO C++ WORLD!\n10\nAEIOU AEIOU 123\n"
+    }
+  ]
+}

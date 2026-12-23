@@ -1,0 +1,64 @@
+{
+  "chapter": "pointer",
+  "order": 12,
+  "title": "矩阵转置（行指针）",
+  "difficulty": 3,
+  "tags": [
+    "指针",
+    "二维数组",
+    "行指针"
+  ],
+  "summary": "用指向一维数组的指针访问二维数组，实现矩阵转置。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n, m <= 200`",
+    "`-1000 <= a[i][j] <= 1000`",
+    "输出 $m$ 行，每行 $n$ 个整数"
+  ],
+  "out_of_scope": [
+    "矩阵不会为空",
+    "不需要处理小数",
+    "转置后直接输出，不需要保存到新矩阵"
+  ],
+  "hints": [
+    "`int (*p)[205] = a;` 表示 p 指向「含 205 个 int 的一维数组」",
+    "`p[i][j]` 与 `*(*(p + i) + j)` 等价，先用熟悉的写法也可以",
+    "转置输出时外层循环列、内层循环行"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（2×3）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "1×1、1×m、n×1",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "随机 20×30",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 150×150",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "200×200 最大规模",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "2 3\n1 2 3\n4 5 6\n",
+      "output": "1 4\n2 5\n3 6\n"
+    }
+  ]
+}

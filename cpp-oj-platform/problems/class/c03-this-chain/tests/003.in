@@ -1,0 +1,8 @@
+7
+CHAIN a 1 b
+CHAIN c -2 d
+CHAIN e 0 f
+SHOW
+CLEAR
+CHAIN x 99 y
+SHOW

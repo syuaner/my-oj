@@ -1,0 +1,62 @@
+[
+  {
+    "index": 1,
+    "name": "样例",
+    "scale": "样例（n = 5）",
+    "score": 10
+  },
+  {
+    "index": 2,
+    "name": "n=1",
+    "scale": "n = 1 与全负数",
+    "score": 10
+  },
+  {
+    "index": 3,
+    "name": "全负数",
+    "scale": "n = 1 与全负数",
+    "score": 10
+  },
+  {
+    "index": 4,
+    "name": "小规模随机",
+    "scale": "n ≤ 20 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 5,
+    "name": "小规模随机",
+    "scale": "n ≤ 20 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 6,
+    "name": "小规模随机",
+    "scale": "n ≤ 20 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 7,
+    "name": "中等规模随机",
+    "scale": "n ≤ 500 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 8,
+    "name": "中等规模随机",
+    "scale": "n ≤ 500 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 9,
+    "name": "n=1000 极值",
+    "scale": "n ≤ 500 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 10,
+    "name": "n=1000 全正",
+    "scale": "n = 1000 且元素接近 ±10^6",
+    "score": 10
+  }
+]

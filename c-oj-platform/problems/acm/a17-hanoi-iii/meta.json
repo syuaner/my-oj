@@ -1,0 +1,64 @@
+{
+  "chapter": "acm",
+  "order": 17,
+  "title": "汉诺塔 III",
+  "difficulty": 4,
+  "tags": [
+    "多组数据",
+    "递推",
+    "汉诺塔"
+  ],
+  "summary": "禁止在两端的柱子之间直接移动，求 n 个盘子的最少移动次数。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 35`",
+    "多组数据，每行一个整数 `n`，读到 EOF 为止",
+    "答案用 `long long` 保存，`f(35) = 50031545098999706`"
+  ],
+  "out_of_scope": [
+    "不需要输出移动步骤",
+    "不涉及其他的移动限制",
+    "每组只有一个整数 n"
+  ],
+  "hints": [
+    "把 n 个盘从 A 移到 C，必须先借助 B：先把上面 n−1 个移到 C，最大的移到 B，再把 n−1 个移回 A，最大的移到 C，最后把 n−1 个移到 C",
+    "由此得到 $f(n)=3f(n-1)+2$，且 $f(1)=2$",
+    "闭式解是 $f(n)=3^n-1$；用递推就不会溢出"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（n = 1、2、3）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与 n = 4",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "小 n 随机",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 50 组",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = 35 与多组",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "1\n2\n3\n",
+      "output": "2\n8\n26\n"
+    }
+  ]
+}

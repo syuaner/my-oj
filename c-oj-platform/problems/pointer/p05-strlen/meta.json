@@ -1,0 +1,64 @@
+{
+  "chapter": "pointer",
+  "order": 5,
+  "title": "指针版 strlen",
+  "difficulty": 2,
+  "tags": [
+    "指针",
+    "字符串",
+    "const"
+  ],
+  "summary": "只用一个指针数到 '\\0'，自己实现字符串长度函数。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "一行字符串，长度在 `1` 到 `5000` 之间",
+    "字符串可能包含空格、数字和标点，但不会包含换行符",
+    "行末的换行符不计入长度，行内空格计入长度"
+  ],
+  "out_of_scope": [
+    "不涉及中文等多字节字符，按字节计数即可",
+    "不需要处理空行",
+    "不需要处理超过 5000 字符的输入"
+  ],
+  "hints": [
+    "`const char *p = s; while (*p != '\\0') p++; return p - s;`（这里写的是 C 的转义字符）",
+    "用 `fgets` 读整行，读完后把末尾的 `'\\n'` 去掉再计数",
+    "注意 `fgets` 会把换行符也读进来，别把它算进长度"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（含空格）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "单个字符与全部空格",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "含标点的随机字符串",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "长度 1000 的随机字符串",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "长度 5000 的随机字符串",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "hello world\n",
+      "output": "11\n"
+    }
+  ]
+}

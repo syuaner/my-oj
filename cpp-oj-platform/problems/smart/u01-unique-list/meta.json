@@ -1,0 +1,56 @@
+{
+  "chapter": "smart",
+  "order": 1,
+  "title": "unique_ptr 单链表",
+  "difficulty": 3,
+  "mode": "function",
+  "tags": ["unique_ptr", "make_unique", "std::move", "链表", "内存检查"],
+  "summary": "用 std::unique_ptr 与 std::make_unique 实现单链表的头插、头删、反转与遍历，告别手写 delete。",
+  "knowledge": [
+    "std::unique_ptr 独占所有权与自动析构",
+    "std::make_unique 创建动态节点",
+    "std::move 转移链表节点所有权",
+    "裸指针仅作非拥有型遍历（Node* cur = head.get()）"
+  ],
+  "interface": "// 判题机已提供以下结构体定义，请勿重复定义\nstruct Node {\n    int val;\n    std::unique_ptr<Node> next;\n};\n\n// 你需要实现以下四个函数（不要写 main）\nvoid pushFront(std::unique_ptr<Node>& head, int v);\nvoid popFront(std::unique_ptr<Node>& head);\nvoid reverse(std::unique_ptr<Node>& head);\nstd::vector<int> toVector(const std::unique_ptr<Node>& head);",
+  "forbid": [
+    {"pattern": "\\bnew\\b", "message": "本题考察智能指针，请使用 std::make_unique，不要直接使用 new"},
+    {"pattern": "\\bdelete\\b", "message": "本题由 std::unique_ptr 自动释放内存，不要手动写 delete"}
+  ],
+  "require": [
+    {"pattern": "\\bmake_unique\\b", "message": "请使用 std::make_unique 创建链表节点"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= q <= 4000`",
+    "`-1000000 <= v <= 1000000`",
+    "任意时刻链表长度不超过 `2000`",
+    "判题机将在最后释放链表并检查是否存在内存泄漏"
+  ],
+  "out_of_scope": [
+    "链表长度不超过 2000，无需考虑超长链表默认递归析构导致的栈溢出",
+    "对空链表调用 `popFront` 或 `reverse` 时应安全忽略，不崩溃"
+  ],
+  "hints": [
+    "`pushFront` 中先 `auto node = std::make_unique<Node>(Node{v, std::move(head)});` 再 `head = std::move(node);`",
+    "`popFront` 中若 `head` 非空，只需 `head = std::move(head->next);`，原头节点会自动释放",
+    "`reverse` 维护 `std::unique_ptr<Node> prev = nullptr;` 和 `curr = std::move(head);`，循环中用 `std::move` 依次倒转指针，最后 `head = std::move(prev);`",
+    "`toVector` 只读遍历，不要转移所有权：用 `for (const Node* p = head.get(); p != nullptr; p = p->next.get())`"
+  ],
+  "starter_code": "#include <memory>\n#include <utility>\n#include <vector>\n\n// struct Node 已由判题机提供，请勿重复定义\n\nvoid pushFront(std::unique_ptr<Node>& head, int v) {\n    // TODO: 使用 std::make_unique 头插节点\n}\n\nvoid popFront(std::unique_ptr<Node>& head) {\n    // TODO: 删除头节点（空链表时忽略）\n}\n\nvoid reverse(std::unique_ptr<Node>& head) {\n    // TODO: 原地反转链表\n}\n\nstd::vector<int> toVector(const std::unique_ptr<Node>& head) {\n    // TODO: 按顺序收集链表中的所有 val\n    return {};\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（q = 7）", "score": 10},
+    {"tests": "2-3", "scale": "空链表与边界操作（q ≤ 20）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机操作（q ≤ 400）", "score": 10},
+    {"tests": "7-9", "scale": "高频反转与删空重插（q ≤ 2000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（q = 4000，链表长度 ≤ 2000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "7\nPUSH 1\nPUSH 2\nPUSH 3\nDUMP\nREV\nPOP\nDUMP\n",
+      "output": "3 2 1\n2 3\n"
+    }
+  ]
+}

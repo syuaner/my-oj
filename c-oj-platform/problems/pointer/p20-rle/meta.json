@@ -1,0 +1,64 @@
+{
+  "chapter": "pointer",
+  "order": 20,
+  "title": "字符串压缩（RLE）",
+  "difficulty": 3,
+  "tags": [
+    "指针",
+    "字符串",
+    "游程编码"
+  ],
+  "summary": "统计连续相同字符的个数，实现最基础的游程编码。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "字符串只含小写字母，长度在 `1` 到 `100000` 之间",
+    "每个连续段都要写成「字符 + 数量」，即使数量为 1 也要写",
+    "压缩结果长度不超过 200000"
+  ],
+  "out_of_scope": [
+    "不需要处理数字或空格",
+    "不需要解压缩",
+    "不需要把结果存进新数组，直接输出也可以"
+  ],
+  "hints": [
+    "用两个指针：`start` 标记当前段开头，`p` 向后找到第一个不同的字符",
+    "段长度是 `p - start`，输出 `*start` 和这个长度",
+    "输出时用 `%c%d`，数量为 1 也要输出"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（aaabbc）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "单字符与全相同",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "交替字符",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "长度 50000 的随机字符串",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "长度 100000 的随机字符串",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "aaabbc\n",
+      "output": "a3b2c1\n"
+    }
+  ]
+}

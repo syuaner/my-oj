@@ -1,0 +1,39 @@
+{
+  "chapter": "reference",
+  "order": 2,
+  "title": "引用输出参数 minMax",
+  "difficulty": 1,
+  "mode": "function",
+  "tags": ["引用输出参数", "const指针", "数组遍历"],
+  "summary": "实现 minMax(const int* arr, int n, int& mn, int& mx)，通过两个引用输出参数一次遍历求数组最小值和最大值。",
+  "knowledge": ["引用作为函数输出参数（out parameter）", "const int* 保护只读输入数组", "不依赖输出参数初始值"],
+  "interface": "// 你需要实现以下函数（不要写 main）\nvoid minMax(const int* arr, int n, int& mn, int& mx);",
+  "forbid": [],
+  "require": [],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= T <= 200`，每组数组长度 `1 <= n <= 50000`，所有组 `n` 之和 `<= 200000`",
+    "`-10^9 <= arr[i] <= 10^9`",
+    "调用前 `mn` 和 `mx` 可能包含任意初始值，函数内部必须自行初始化"
+  ],
+  "out_of_scope": [
+    "保证 `arr != nullptr` 且 `n >= 1`"
+  ],
+  "hints": [
+    "进入函数后先将 `mn = mx = arr[0];`，再从下标 `1` 遍历到 `n - 1` 更新",
+    "不要假设调用前 `mn` 或 `mx` 为 0 或极大/极小值，判题机会刻意传入干扰初值"
+  ],
+  "starter_code": "void minMax(const int* arr, int n, int& mn, int& mx) {\n    // TODO\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（2 组小数组）", "score": 10},
+    {"tests": "2-3", "scale": "边界情况（单元素、全负数、全相等）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机数组（sum(n) ≤ 5000）", "score": 10},
+    {"tests": "7-9", "scale": "多组较大数组（sum(n) ≤ 80000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（sum(n) = 200000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "2\n5\n3 -2 9 0 7\n1\n42\n", "output": "-2 9\n42 42\n"}
+  ]
+}

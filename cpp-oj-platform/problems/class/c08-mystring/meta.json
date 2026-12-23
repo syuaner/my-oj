@@ -1,0 +1,45 @@
+{
+  "chapter": "class",
+  "order": 8,
+  "title": "手写 MyString 类",
+  "difficulty": 5,
+  "mode": "function",
+  "tags": ["class", "三法则", "运算符重载", "C字符串", "内存检查"],
+  "summary": "综合运用三法则与运算符重载，基于原始 char* 实现功能完备的 MyString 类并确保零内存泄漏。",
+  "knowledge": ["默认构造与 const char* 构造", "深拷贝构造、自赋值安全拷贝赋值与析构", "operator[]、operator+、operator== 与 operator<< 重载", "结尾 '\\0' 维护与零内存泄漏"],
+  "interface": "// 你需要实现以下类（不要写 main）\nclass MyString {\npublic:\n    MyString();\n    MyString(const char* s);\n    MyString(const MyString& other);\n    MyString& operator=(const MyString& other);\n    ~MyString();\n    std::size_t size() const;\n    const char* c_str() const;\n    char& operator[](std::size_t i);\n    const char& operator[](std::size_t i) const;\n    MyString operator+(const MyString& rhs) const;\n    bool operator==(const MyString& rhs) const;\n    friend std::ostream& operator<<(std::ostream& os, const MyString& s);\n};",
+  "forbid": [
+    {"pattern": "\\bstring\\b", "message": "本题要求手写字符串类，请不要使用 std::string（允许包含 <cstring>）"},
+    {"pattern": "\\b(malloc|calloc|realloc|free)\\s*\\(", "message": "本题考察 C++ 动态内存，请使用 new[] / delete[]，不要使用 malloc/calloc/realloc/free"}
+  ],
+  "require": [
+    {"pattern": "\\bclass\\s+MyString\\b", "message": "请使用 class 定义 MyString 类"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= Q <= 1000`",
+    "任意时刻字符串长度不超过 `2000`",
+    "判题机将全面测试默认空串、C 串构造、拷贝、自赋值、拼接、下标修改、相等比较与流输出，并检查零内存泄漏"
+  ],
+  "out_of_scope": [
+    "`operator[]` 保证下标 `0 <= i < size()`，无需抛出越界异常",
+    "不要求小字符串优化（SSO）或容量预分配，按 `len + 1` 精确分配即可"
+  ],
+  "hints": [
+    "默认构造 `MyString()` 应分配 `new char[1]{'\\0'}`，让 `data_` 永远是指向有效 C 串的非空指针，这样 `c_str()`、`operator==`、`operator<<` 都无需判空",
+    "`operator+` 中构造新缓冲区拼接两段后返回新 `MyString`，注意不要泄漏临时缓冲区；`operator=` 中务必先检测 `if (this == &other) return *this;`"
+  ],
+  "starter_code": "#include <cstddef>\n#include <cstring>\n#include <iostream>\n\nclass MyString {\npublic:\n    MyString() : data_(new char[1]{'\\0'}), len_(0) {}\n\n    MyString(const char* s) : data_(nullptr), len_(0) {\n        // TODO\n    }\n\n    MyString(const MyString& other) : data_(nullptr), len_(0) {\n        // TODO\n    }\n\n    MyString& operator=(const MyString& other) {\n        // TODO\n        return *this;\n    }\n\n    ~MyString() {\n        // TODO\n    }\n\n    std::size_t size() const { return len_; }\n    const char* c_str() const { return data_; }\n    char& operator[](std::size_t i) { return data_[i]; }\n    const char& operator[](std::size_t i) const { return data_[i]; }\n\n    MyString operator+(const MyString& rhs) const {\n        // TODO\n        return MyString();\n    }\n\n    bool operator==(const MyString& rhs) const {\n        // TODO\n        return false;\n    }\n\n    friend std::ostream& operator<<(std::ostream& os, const MyString& s) {\n        return os << s.data_;\n    }\n\nprivate:\n    char* data_;\n    std::size_t len_;\n};\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（空串、构造、拷贝、自赋值、拼接、比较）", "score": 10},
+    {"tests": "2-3", "scale": "空串边界、nullptr 构造与连续自赋值", "score": 10},
+    {"tests": "4-6", "scale": "中等随机操作（Q ≤ 200）", "score": 10},
+    {"tests": "7-9", "scale": "较大随机操作（Q ≤ 600）", "score": 10},
+    {"tests": "10", "scale": "最大规模（Q = 1000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "11\nDEF 0\nSHOW 0\nSET 1 hello\nSET 2 _cpp\nADD 3 1 2\nSHOW 3\nCOPY 4 3\nMOD 4 0 H\nSHOW 3\nSHOW 4\nEQ 3 4\n", "output": "0 []\n9 [hello_cpp]\n9 [hello_cpp]\n9 [Hello_cpp]\n0\n"}
+  ]
+}

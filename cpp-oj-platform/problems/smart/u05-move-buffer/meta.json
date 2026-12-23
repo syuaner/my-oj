@@ -1,0 +1,56 @@
+{
+  "chapter": "smart",
+  "order": 5,
+  "title": "五法则动态缓冲区 Buffer",
+  "difficulty": 4,
+  "mode": "function",
+  "tags": ["五法则", "移动构造", "移动赋值", "右值引用", "noexcept", "内存检查"],
+  "summary": "手写管理 int* 堆数组的 Buffer 类，完整实现五法则（析构、拷贝/移动构造与赋值），并通过零分配移动与零泄漏检查。",
+  "knowledge": [
+    "C++ 五法则（Rule of Five）",
+    "深拷贝与自赋值保护",
+    "右值引用 Buffer&& 与 noexcept 移动语义",
+    "移动后源对象置空（size() == 0 && data() == nullptr）",
+    "const 与非 const 成员函数重载"
+  ],
+  "interface": "// 你需要实现以下 Buffer 类（不要写 main）\nclass Buffer {\npublic:\n    explicit Buffer(std::size_t n = 0);\n    Buffer(const Buffer& other);\n    Buffer& operator=(const Buffer& other);\n    Buffer(Buffer&& other) noexcept;\n    Buffer& operator=(Buffer&& other) noexcept;\n    ~Buffer();\n\n    std::size_t size() const;\n    int* data();\n    const int* data() const;\n    int& operator[](std::size_t i);\n    const int& operator[](std::size_t i) const;\nprivate:\n    int* data_;\n    std::size_t size_;\n};",
+  "forbid": [
+    {"pattern": "\\bvector\\b", "message": "本题要求手写底层动态数组并实现五法则，不要使用 std::vector"},
+    {"pattern": "\\b(malloc|calloc|realloc|free)\\s*\\(", "message": "本题请使用 new[] / delete[] 管理内存，不要使用 malloc/calloc/realloc/free"}
+  ],
+  "require": [],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`0 <= n, m <= 50000`",
+    "`-100000 <= a[i], b[i], delta <= 100000`",
+    "当 `n == 0` 时不得分配堆内存，且 `data() == nullptr`",
+    "拷贝构造（`size > 0`）仅分配 1 次堆内存；移动构造与移动赋值期间分配次数必须为 0",
+    "全部对象销毁后不能有内存泄漏或重复释放"
+  ],
+  "out_of_scope": [
+    "不需要对 `operator[]` 做越界检查",
+    "所有测试的下标 `idx` 在 `n > 0` 时均保证合法"
+  ],
+  "hints": [
+    "构造函数：`size_(n)`，`data_(n > 0 ? new int[n]{} : nullptr)`",
+    "拷贝赋值要先判断 `if (this == &other) return *this;`，先分配新数组并拷贝数据，再 `delete[] data_;`（或使用 copy-and-swap）",
+    "移动构造把 `data_` 和 `size_` 接管过来，并把 `other.data_ = nullptr; other.size_ = 0;`；移动赋值同样要先检查 `if (this == &other) return *this;`，释放当前 `data_` 后再接管并置空源对象",
+    "别忘了给移动构造和移动赋值加上 `noexcept`，以及在析构函数中使用 `delete[] data_;`"
+  ],
+  "starter_code": "#include <algorithm>\n#include <cstddef>\n\nclass Buffer {\npublic:\n    explicit Buffer(std::size_t n = 0) : data_(nullptr), size_(n) {\n        // TODO: n > 0 时用 new int[n]{} 分配\n    }\n\n    Buffer(const Buffer& other) : data_(nullptr), size_(0) {\n        // TODO: 深拷贝\n    }\n\n    Buffer& operator=(const Buffer& other) {\n        // TODO: 深拷贝赋值（注意自赋值）\n        return *this;\n    }\n\n    Buffer(Buffer&& other) noexcept : data_(nullptr), size_(0) {\n        // TODO: 零分配移动构造并置空 other\n    }\n\n    Buffer& operator=(Buffer&& other) noexcept {\n        // TODO: 零分配移动赋值（释放旧内存、接管并置空 other）\n        return *this;\n    }\n\n    ~Buffer() {\n        // TODO: 释放内存\n    }\n\n    std::size_t size() const { return size_; }\n    int* data() { return data_; }\n    const int* data() const { return data_; }\n    int& operator[](std::size_t i) { return data_[i]; }\n    const int& operator[](std::size_t i) const { return data_[i]; }\n\nprivate:\n    int* data_;\n    std::size_t size_;\n};\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（n = 4, m = 3）", "score": 10},
+    {"tests": "2-3", "scale": "空缓冲区边界（n = 0 或 m = 0）", "score": 10},
+    {"tests": "4-6", "scale": "中等规模随机数组（n, m ≤ 500）", "score": 10},
+    {"tests": "7-9", "scale": "较大规模数组（n, m ≤ 10000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（n = 50000, m = 50000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "4 3 1 10\n1 2 3 4\n10 20 30\n",
+      "output": "4 10\n4 20\n3 60\nOK\n"
+    }
+  ]
+}

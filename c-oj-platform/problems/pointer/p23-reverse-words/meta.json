@@ -1,0 +1,64 @@
+{
+  "chapter": "pointer",
+  "order": 23,
+  "title": "反转单词顺序",
+  "difficulty": 4,
+  "tags": [
+    "指针",
+    "字符串",
+    "原地反转"
+  ],
+  "summary": "先整体反转再逐词反转，用指针原地完成单词顺序的倒置。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "一行句子，由小写单词组成，单词之间恰好一个空格",
+    "句子长度在 `1` 到 `10000` 之间，不含前导或尾随空格",
+    "输出时单词之间恰好一个空格"
+  ],
+  "out_of_scope": [
+    "不需要处理连续空格",
+    "不涉及标点",
+    "可以额外使用 O(1) 的临时变量，不要求严格原地"
+  ],
+  "hints": [
+    "先写 `reverse_range(char *l, char *r)` 反转左闭右开区间",
+    "整体反转后，原来单词的顺序反了，但每个单词内部也反了",
+    "再扫描一遍，把每个单词单独反转回来"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（3 个单词）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "单个单词与两个单词",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "随机短句",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "长度 5000 的句子",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "长度 10000 的句子",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "hello world c\n",
+      "output": "c world hello\n"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "chapter": "pointer",
+  "order": 19,
+  "title": "最长的单词",
+  "difficulty": 3,
+  "tags": [
+    "指针",
+    "字符串",
+    "扫描"
+  ],
+  "summary": "扫描句子找出最长的单词，长度相同时取最先出现的那个。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "一行句子，单词之间恰好一个空格，长度在 `1` 到 `10000` 之间",
+    "单词只含小写字母，单个单词长度不超过 100",
+    "长度相同时输出最先出现的单词"
+  ],
+  "out_of_scope": [
+    "不涉及标点、数字或大小写",
+    "不需要处理空句子",
+    "不需要输出单词的位置"
+  ],
+  "hints": [
+    "用 `start` 和 `p` 两个指针划出当前单词的区间",
+    "长度用 `p - start` 计算，与 `best_len` 比较时用严格大于",
+    "找到更长的单词时，保存起始指针和长度；最后按长度输出"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（最长单词唯一）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "长度相同取第一个",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "随机短句",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "长度 5000 的句子",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "长度 10000 的句子",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "i love programming\n",
+      "output": "programming 11\n"
+    }
+  ]
+}

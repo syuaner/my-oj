@@ -1,0 +1,9 @@
+3 7
+-10 20 -30
+SUM 2 2
+FILL 1 0 99
+SUM 0 3
+FIND a a
+FIND a b
+FIND abcde e
+FIND abcde a

@@ -1,0 +1,45 @@
+{
+  "chapter": "stl",
+  "order": 1,
+  "title": "vector 排序去重与二分查找",
+  "difficulty": 2,
+  "mode": "full",
+  "tags": ["vector", "sort", "unique", "binary_search", "STL"],
+  "summary": "使用 std::vector 读入 n 个整数，利用 sort + unique + erase 去重，再通过 binary_search 回答 q 次存在性查询。",
+  "knowledge": ["std::vector 动态数组", "std::sort + std::unique + erase 去重惯用法", "std::binary_search / std::lower_bound 二分查找"],
+  "interface": "",
+  "forbid": [],
+  "require": [
+    {"pattern": "\\bvector\\b", "message": "本题考察 STL 动态数组，请使用 std::vector"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 50000`，`1 <= q <= 50000`",
+    "`-1000000000 <= a[i], x <= 1000000000`"
+  ],
+  "out_of_scope": [
+    "输入保证 $n \\ge 1$、$q \\ge 1$，不考察空数组",
+    "不需要保留去重前的原始顺序，输出升序结果即可"
+  ],
+  "hints": [
+    "经典去重三步曲：`sort(a.begin(), a.end()); a.erase(unique(a.begin(), a.end()), a.end());`",
+    "`std::unique` 不会真正改变容器大小，它只是把相邻重复元素移到后面并返回新的逻辑尾迭代器，必须配合 `a.erase(..., a.end())`",
+    "去重后数组已有序，每次查询直接调用 `std::binary_search(a.begin(), a.end(), x)` 即可在 $O(\\log n)$ 内得到结果"
+  ],
+  "starter_code": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // TODO: 读入 n, q 与数组，sort + unique + erase 去重并回答查询\n    return 0;\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（n = 7, q = 3）", "score": 10},
+    {"tests": "2-3", "scale": "边界情况（单元素 / 全部相同）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机数据（含负数与大量重复）", "score": 10},
+    {"tests": "7-9", "scale": "较大规模（n, q ≤ 20000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（n = 50000, q = 50000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "7 3\n5 2 8 2 5 1 8\n2 4 8\n",
+      "output": "4\n1 2 5 8\nYES\nNO\nYES\n"
+    }
+  ]
+}

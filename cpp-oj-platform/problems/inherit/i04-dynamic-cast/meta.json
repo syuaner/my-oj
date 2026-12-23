@@ -1,0 +1,45 @@
+{
+  "chapter": "inherit",
+  "order": 4,
+  "title": "安全向下转型 dynamic_cast",
+  "difficulty": 3,
+  "mode": "function",
+  "tags": ["dynamic_cast", "RTTI", "向下转型", "多态"],
+  "summary": "在判题机提供的 Shape/Circle/Rect 继承体系中，使用 dynamic_cast 统计圆形数量并对所有圆形增加半径。",
+  "knowledge": ["dynamic_cast<Derived*>(base_ptr) 安全向下转型", "转型失败返回 nullptr", "RTTI 依赖基类至少有一个虚函数"],
+  "interface": "// 以下类由判题机预先定义，请勿重复定义：\nstruct Shape {\n    virtual ~Shape() = default;\n    virtual double area() const = 0;\n};\n\nclass Circle : public Shape {\npublic:\n    double r;\n    explicit Circle(double r) : r(r) {}\n    double area() const override { return 3.14159265358979323846 * r * r; }\n};\n\nclass Rect : public Shape {\npublic:\n    double w, h;\n    Rect(double w, double h) : w(w), h(h) {}\n    double area() const override { return w * h; }\n};\n\n// 你需要实现以下两个函数（不要写 main）：\nint countCircles(Shape** arr, int n);\nvoid growCircles(Shape** arr, int n, double d);",
+  "forbid": [],
+  "require": [
+    {"pattern": "\\bdynamic_cast\\b", "message": "本题考察运行时类型识别，请使用 dynamic_cast<Circle*> 进行安全向下转型"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "float:1e-6",
+  "constraints": [
+    "`0 <= n <= 2000`",
+    "`0.0 <= d <= 100.0`，所有初始半径与边长均为正实数且不超过 `1000.0`",
+    "数组 `arr` 中可能包含 `nullptr` 元素"
+  ],
+  "out_of_scope": [
+    "不需要重复定义 `Shape`、`Circle`、`Rect`",
+    "不需要编写 `main` 函数，也不需要手动释放 `arr`"
+  ],
+  "hints": [
+    "对每个 `arr[i]` 使用 `if (Circle* c = dynamic_cast<Circle*>(arr[i]))`：若是 `Circle` 返回非空指针，若是 `Rect` 或 `nullptr` 均安全返回 `nullptr`",
+    "在 `growCircles` 中找到 `Circle* c` 后直接执行 `c->r += d;`"
+  ],
+  "starter_code": "// Shape / Circle / Rect 已由判题机提供，只需实现下面两个函数（不要写 main）\nint countCircles(Shape** arr, int n) {\n    // TODO: 使用 dynamic_cast<Circle*> 统计圆形个数\n    return 0;\n}\n\nvoid growCircles(Shape** arr, int n, double d) {\n    // TODO: 使用 dynamic_cast<Circle*> 将所有 Circle 的半径 r 增加 d\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（圆与矩形混合）", "score": 10},
+    {"tests": "2-4", "scale": "边界情况（无圆 / 全圆 / 含 nullptr）", "score": 10},
+    {"tests": "5-7", "scale": "中等随机混合（n ≤ 100）", "score": 10},
+    {"tests": "8-9", "scale": "较大规模（n ≤ 800）", "score": 10},
+    {"tests": "10", "scale": "最大规模（n = 2000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "3 1.0\nC 2\nR 3 4\nC 1\n",
+      "output": "2\n28.274334\n12.000000\n12.566371\n52.840705\n"
+    }
+  ]
+}

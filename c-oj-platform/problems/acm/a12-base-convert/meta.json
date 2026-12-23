@@ -1,0 +1,65 @@
+{
+  "chapter": "acm",
+  "order": 12,
+  "title": "进制转换",
+  "difficulty": 2,
+  "tags": [
+    "多组数据",
+    "进制",
+    "字符串"
+  ],
+  "summary": "把十进制整数转换成 2–16 进制，练习取余与逆序输出。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`2 <= r <= 16`",
+    "`-10^9 <= n <= 10^9`",
+    "多组数据，每行两个整数 `n`、`r`，读到 EOF 为止",
+    "10 以上的数字用大写 `A`–`F` 表示"
+  ],
+  "out_of_scope": [
+    "不需要处理小数",
+    "0 输出 `0`",
+    "负数保留负号，转换其绝对值"
+  ],
+  "hints": [
+    "不断 `n % r` 取当前最低位，再 `n /= r`，最后逆序输出",
+    "用字符数组 `\"0123456789ABCDEF\"` 做映射",
+    "先处理符号：负数输出 `-`，然后按正数转换"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（2、16 进制）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "0、1 与负数",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "2、8、10 进制",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 50 组",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "500 组与 ±10^9 边界",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "10 2\n-10 16\n",
+      "output": "1010\n-A\n"
+    }
+  ]
+}

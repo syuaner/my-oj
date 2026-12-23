@@ -1,0 +1,44 @@
+{
+  "chapter": "class",
+  "order": 6,
+  "title": "分数类的运算符重载",
+  "difficulty": 3,
+  "mode": "function",
+  "tags": ["class", "运算符重载", "友元函数", "iostream"],
+  "summary": "为 Fraction 类重载四则运算、比较运算符以及流输入输出运算符 >> 与 <<。",
+  "knowledge": ["算术运算符重载 + - * /", "比较运算符重载 == 与 <", "友元流运算符 operator<< 与 operator>>"],
+  "interface": "// 你需要实现以下类及运算符（不要写 main）\nclass Fraction {\npublic:\n    Fraction(long long num = 0, long long den = 1);\n    Fraction operator+(const Fraction& rhs) const;\n    Fraction operator-(const Fraction& rhs) const;\n    Fraction operator*(const Fraction& rhs) const;\n    Fraction operator/(const Fraction& rhs) const;\n    bool operator==(const Fraction& rhs) const;\n    bool operator<(const Fraction& rhs) const;\n    friend std::ostream& operator<<(std::ostream& os, const Fraction& f);\n    friend std::istream& operator>>(std::istream& is, Fraction& f);\n};",
+  "forbid": [],
+  "require": [
+    {"pattern": "\\bclass\\s+Fraction\\b", "message": "请使用 class 定义 Fraction 类"},
+    {"pattern": "\\boperator\\s*<<", "message": "请重载流输出运算符 operator<<"},
+    {"pattern": "\\boperator\\s*>>", "message": "请重载流输入运算符 operator>>"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= Q <= 5000`",
+    "输入分数的分子与分母满足 `-10000 <= a, b <= 10000` 且 `b != 0`",
+    "除法运算保证右操作数的分子不为 0"
+  ],
+  "out_of_scope": [
+    "输入格式严格为 `a/b`（斜杠两侧无空格），无需处理非法输入",
+    "保证所有中间交叉相乘结果不会超过 `long long` 范围"
+  ],
+  "hints": [
+    "`operator>>` 可以先读 `long long a, b; char slash;` 执行 `if (is >> a >> slash >> b) f = Fraction(a, b); return is;`",
+    "因为分母恒为正，比较 `a/b < c/d` 等价于 `a * d < c * b`；`operator<<` 输出 `f.num_ << '/' << f.den_` 并返回 `os`"
+  ],
+  "starter_code": "#include <cstdlib>\n#include <iostream>\n#include <numeric>\n\nclass Fraction {\npublic:\n    Fraction(long long num = 0, long long den = 1) : num_(num), den_(den) {\n        normalize();\n    }\n\n    Fraction operator+(const Fraction& rhs) const {\n        // TODO\n        return Fraction();\n    }\n    Fraction operator-(const Fraction& rhs) const {\n        // TODO\n        return Fraction();\n    }\n    Fraction operator*(const Fraction& rhs) const {\n        // TODO\n        return Fraction();\n    }\n    Fraction operator/(const Fraction& rhs) const {\n        // TODO\n        return Fraction();\n    }\n    bool operator==(const Fraction& rhs) const {\n        // TODO\n        return false;\n    }\n    bool operator<(const Fraction& rhs) const {\n        // TODO\n        return false;\n    }\n\n    friend std::ostream& operator<<(std::ostream& os, const Fraction& f) {\n        // TODO\n        return os;\n    }\n\n    friend std::istream& operator>>(std::istream& is, Fraction& f) {\n        // TODO\n        return is;\n    }\n\nprivate:\n    long long num_;\n    long long den_;\n\n    void normalize() {\n        if (den_ < 0) { num_ = -num_; den_ = -den_; }\n        if (num_ == 0) { den_ = 1; }\n        else {\n            long long g = std::gcd(std::llabs(num_), den_);\n            num_ /= g;\n            den_ /= g;\n        }\n    }\n};\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（覆盖全部 6 种运算）", "score": 10},
+    {"tests": "2-3", "scale": "零、负分母与相等边界（Q ≤ 30）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机运算（Q ≤ 500）", "score": 10},
+    {"tests": "7-9", "scale": "较大随机运算（Q ≤ 2500）", "score": 10},
+    {"tests": "10", "scale": "最大规模（Q = 5000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "6\n1/2 + 1/3\n1/2 - 3/4\n2/3 * -9/4\n3/5 / -6/10\n2/4 == -3/-6\n-1/3 < -1/4\n", "output": "5/6\n-1/4\n-3/2\n-1/1\n1\n1\n"}
+  ]
+}

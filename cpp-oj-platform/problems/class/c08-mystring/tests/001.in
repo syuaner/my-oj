@@ -1,0 +1,12 @@
+11
+DEF 0
+SHOW 0
+SET 1 hello
+SET 2 _cpp
+ADD 3 1 2
+SHOW 3
+COPY 4 3
+MOD 4 0 H
+SHOW 3
+SHOW 4
+EQ 3 4

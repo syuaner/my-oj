@@ -1,0 +1,64 @@
+{
+  "chapter": "acm",
+  "order": 15,
+  "title": "错排问题",
+  "difficulty": 3,
+  "tags": [
+    "多组数据",
+    "递推",
+    "组合数学"
+  ],
+  "summary": "n 个信封全部装错的情况数，经典错排递推。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 20`",
+    "多组数据，每行一个整数 `n`，读到 EOF 为止",
+    "答案用 `long long` 保存，`D(20) = 895014631192902121`"
+  ],
+  "out_of_scope": [
+    "不需要输出错排方案",
+    "n = 0 不会出现",
+    "不需要取模"
+  ],
+  "hints": [
+    "错排递推：$D(n)=(n-1)(D(n-1)+D(n-2))$",
+    "初始值 `D(1) = 0`，`D(2) = 1`",
+    "可以预处理到 20，也可以每组现算"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（n = 2、3）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与 n = 4",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "小 n 随机",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 50 组",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = 20 与多组",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "2\n3\n",
+      "output": "1\n2\n"
+    }
+  ]
+}

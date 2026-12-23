@@ -1,0 +1,65 @@
+{
+  "chapter": "acm",
+  "order": 19,
+  "title": "最长公共子序列",
+  "difficulty": 4,
+  "tags": [
+    "多组数据",
+    "动态规划",
+    "字符串"
+  ],
+  "summary": "求两个字符串的最长公共子序列长度，二维 DP 的经典题。",
+  "time_limit_ms": 1500,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "每两行为一组，分别是一个字符串，由小写字母组成",
+    "每个字符串长度在 `1` 到 `1000` 之间",
+    "读到文件结束（EOF）为止，组数不超过 `50`",
+    "公共子序列不要求连续"
+  ],
+  "out_of_scope": [
+    "不需要输出具体子序列",
+    "不会出现空字符串",
+    "字符串只含小写字母"
+  ],
+  "hints": [
+    "`dp[i][j]` 表示前 i 个字符和前 j 个字符的 LCS 长度",
+    "相等时 `dp[i][j] = dp[i-1][j-1] + 1`，否则取 `max(dp[i-1][j], dp[i][j-1])`",
+    "1000×1000 用 `int` 需要约 4MB；可以只保留两行滚动数组"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（4 组）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "单字符与相同字符串",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "无公共字符",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 20 组",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "长度 1000 的多组",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "abcfbc\nabfcab\nprogramming\ncontest\nabcd\nmnp\n",
+      "output": "4\n2\n0\n"
+    }
+  ]
+}

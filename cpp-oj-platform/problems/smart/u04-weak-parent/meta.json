@@ -1,0 +1,55 @@
+{
+  "chapter": "smart",
+  "order": 4,
+  "title": "weak_ptr 树节点父指针",
+  "difficulty": 4,
+  "mode": "function",
+  "tags": ["weak_ptr", "shared_ptr", "lock()", "循环引用", "内存检查"],
+  "summary": "用 std::shared_ptr 管理子结点、std::weak_ptr 指向父结点，实现建树、深度查询与到根路径，避免循环引用泄漏。",
+  "knowledge": [
+    "std::shared_ptr 与 std::weak_ptr 配合打破循环引用",
+    "weak_ptr::lock() 临时提升为 shared_ptr 以便安全访问",
+    "树结构的自顶向下拥有权与自底向上弱引用"
+  ],
+  "interface": "// 判题机已提供以下结构体定义，请勿重复定义\nstruct TreeNode {\n    int id;\n    std::weak_ptr<TreeNode> parent;\n    std::vector<std::shared_ptr<TreeNode>> children;\n};\n\n// 你需要实现以下三个函数（不要写 main）\nstd::shared_ptr<TreeNode> addChild(const std::shared_ptr<TreeNode>& parent, int childId);\nint depth(const std::shared_ptr<TreeNode>& node);\nstd::vector<int> pathToRoot(const std::shared_ptr<TreeNode>& node);",
+  "forbid": [
+    {"pattern": "\\bnew\\b", "message": "本题考察智能指针，请使用 std::make_shared，不要直接使用 new"},
+    {"pattern": "\\bdelete\\b", "message": "本题由智能指针自动管理内存，不要手动写 delete"}
+  ],
+  "require": [
+    {"pattern": "\\block\\s*\\(", "message": "请使用 weak_ptr::lock() 安全获取父结点的 shared_ptr"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 2000`",
+    "`1 <= q <= 2000`",
+    "树的最大深度不超过 `1000`",
+    "`-1000000 <= id <= 1000000`",
+    "判题机在查询结束后会释放全部外部引用并检查是否存在内存泄漏"
+  ],
+  "out_of_scope": [
+    "输入保证所有传入的 `parent` 与 `node` 均非空且合法",
+    "树的深度不超过 1000，无需考虑极端链状树递归析构栈溢出"
+  ],
+  "hints": [
+    "`addChild` 用 `auto child = std::make_shared<TreeNode>();` 创建节点，设置 `child->id = childId; child->parent = parent;`，加入 `parent->children.push_back(child);` 后返回 `child`",
+    "`depth` 从 `cur = node` 开始循环：`while (auto p = cur->parent.lock()) { ++d; cur = p; }`，根节点的 `parent` 为空故深度为 0",
+    "`pathToRoot` 同样沿 `cur = cur->parent.lock()` 向上收集 `cur->id`，直到 `cur` 为空"
+  ],
+  "starter_code": "#include <memory>\n#include <vector>\n\n// struct TreeNode 已由判题机提供，请勿重复定义\n\nstd::shared_ptr<TreeNode> addChild(const std::shared_ptr<TreeNode>& parent, int childId) {\n    // TODO: 创建子结点，设置 parent 并加入 parent->children\n    return nullptr;\n}\n\nint depth(const std::shared_ptr<TreeNode>& node) {\n    // TODO: 通过 parent.lock() 向上统计深度（根结点深度为 0）\n    return 0;\n}\n\nstd::vector<int> pathToRoot(const std::shared_ptr<TreeNode>& node) {\n    // TODO: 返回从 node 到根结点的 id 列表\n    return {};\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（n = 5, q = 4）", "score": 10},
+    {"tests": "2-3", "scale": "单节点根与短链（n ≤ 10）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机多叉树（n ≤ 200）", "score": 10},
+    {"tests": "7-9", "scale": "较深树与宽树（n ≤ 1000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（n = 2000, q = 2000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "5 4 10\n0 20\n0 30\n1 40\n3 50\nD 0\nD 4\nP 4\nP 2\n",
+      "output": "0\n3\n50 40 20 10\n30 10\n"
+    }
+  ]
+}

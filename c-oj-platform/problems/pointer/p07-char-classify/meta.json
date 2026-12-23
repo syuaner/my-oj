@@ -1,0 +1,64 @@
+{
+  "chapter": "pointer",
+  "order": 7,
+  "title": "字符分类统计",
+  "difficulty": 2,
+  "tags": [
+    "指针",
+    "字符串",
+    "字符处理"
+  ],
+  "summary": "用字符指针遍历一行文本，统计字母、数字、空格和其他字符的个数。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "一行可打印 ASCII 字符，长度在 `1` 到 `10000` 之间",
+    "字符只包含大小写字母、数字、空格和常见标点",
+    "行末换行符不计入任何一类"
+  ],
+  "out_of_scope": [
+    "不会出现中文等多字节字符",
+    "不会出现制表符或控制字符",
+    "不需要处理空行"
+  ],
+  "hints": [
+    "用 `fgets` 读整行，再把末尾的 `'\\n'` 截掉",
+    "`isalpha`、`isdigit` 的实参要转成 `unsigned char`，例如 `isalpha((unsigned char)c)`",
+    "遍历时用 `const char *p`，遇到 `'\\0'` 结束"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（混合字符）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "纯字母与纯标点",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "含大量空格的文本",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "长度 5000 的随机文本",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "长度 10000 的随机文本",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "abc 123 !\n",
+      "output": "3 3 2 1\n"
+    }
+  ]
+}

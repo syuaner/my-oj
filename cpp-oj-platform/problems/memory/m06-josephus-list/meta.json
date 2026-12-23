@@ -1,0 +1,42 @@
+{
+  "chapter": "memory",
+  "order": 6,
+  "title": "循环链表约瑟夫环",
+  "difficulty": 4,
+  "mode": "function",
+  "tags": ["new", "delete", "循环链表", "约瑟夫环", "内存检查"],
+  "summary": "使用动态分配的循环链表模拟约瑟夫环出列过程，返回最后幸存者的编号，并确保零内存泄漏。",
+  "knowledge": ["循环链表的构建与尾指针维护", "边出列边 delete 释放结点", "最后幸存结点的释放与防泄漏"],
+  "interface": "// 你需要实现以下函数（不要写 main）\nint josephus(int n, int k);",
+  "forbid": [
+    {"pattern": "\\b(malloc|calloc|realloc|free)\\s*\\(", "message": "本题考察 C++ 动态内存，请使用 new / delete，不要使用 malloc/calloc/realloc/free"}
+  ],
+  "require": [],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= T <= 10`",
+    "`1 <= n <= 2000`，`1 <= k <= 1000`",
+    "必须使用循环链表动态分配至少 `n` 个结点并在返回前全部释放，判题机将检查 `scope.allocs() >= n` 且 `scope.leaked() == 0`"
+  ],
+  "out_of_scope": [
+    "不要使用数学递推公式绕过链表构造（判题机会检查动态分配次数）",
+    "输入保证 $n \\ge 1, k \\ge 1$"
+  ],
+  "hints": [
+    "在函数内定义局部结点结构 `struct Node { int id; Node* next; };`，用 `new Node` 串成 1..n 的循环链表，同时记录指向第 `n` 个结点的前驱指针 `prev`",
+    "每次移动 `(k - 1) % rem` 步后删除 `prev->next` 并 `delete`，最后别忘了 `delete` 唯一剩下的幸存结点！"
+  ],
+  "starter_code": "int josephus(int n, int k) {\n    // TODO: 用 new 构建 1..n 的循环链表，模拟每数到 k 出列并 delete，返回最后幸存者编号\n    return 1;\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（小规模多组）", "score": 10},
+    {"tests": "2-3", "scale": "边界情况（n = 1、k = 1、k > n）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机数据（n ≤ 200）", "score": 10},
+    {"tests": "7-9", "scale": "较大规模（n ≤ 1000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（T = 10，n = 2000，k = 1000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "3\n5 2\n7 3\n1 5\n", "output": "3\n4\n1\n"}
+  ]
+}

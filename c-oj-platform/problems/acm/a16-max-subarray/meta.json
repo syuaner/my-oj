@@ -1,0 +1,66 @@
+{
+  "chapter": "acm",
+  "order": 16,
+  "title": "最大子段和",
+  "difficulty": 4,
+  "tags": [
+    "多组数据",
+    "动态规划",
+    "最大子段和"
+  ],
+  "summary": "求连续子段的最大和及其起止位置，经典 Kadane 算法。",
+  "time_limit_ms": 1500,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "第一行是数据组数 `T`（`1 <= T <= 20`）",
+    "每组先给 `n`（`1 <= n <= 100000`），随后 `n` 个整数",
+    "`-1000 <= a[i] <= 1000`",
+    "输出 `Case k: 最大和 起始下标 结束下标`，下标从 1 开始",
+    "最大和相同时取起始下标最小的；起始下标也相同时取结束下标最小的"
+  ],
+  "out_of_scope": [
+    "子段不能为空，至少包含一个数",
+    "全为负数时答案是最大的那个单元素",
+    "不需要输出子段本身"
+  ],
+  "hints": [
+    "维护当前子段和 `cur`：若 `cur < 0`，从当前元素重新开始",
+    "只有当 `cur > best` 时才更新答案，这样并列时保留更早的区间",
+    "用 `long long` 累加；初始化 `best` 为负无穷"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（2 组）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与全负数",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "全 0 与全正数",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 T = 5、n = 20",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "T = 2、n = 100000",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "2\n5 6 -1 5 4 -7\n7 0 6 -1 1 -6 7 -5\n",
+      "output": "Case 1: 14 1 4\nCase 2: 7 1 6\n"
+    }
+  ]
+}

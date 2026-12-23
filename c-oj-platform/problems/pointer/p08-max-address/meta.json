@@ -1,0 +1,64 @@
+{
+  "chapter": "pointer",
+  "order": 8,
+  "title": "返回最大值的地址",
+  "difficulty": 2,
+  "tags": [
+    "指针",
+    "返回值",
+    "数组"
+  ],
+  "summary": "让函数返回指向最大元素的指针，再用指针相减得到下标。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 20000`",
+    "`-10^9 <= a[i] <= 10^9`",
+    "最大值可能重复出现，输出第一次出现的下标"
+  ],
+  "out_of_scope": [
+    "n 不会为 0",
+    "下标从 0 开始",
+    "不需要输出最小值"
+  ],
+  "hints": [
+    "`int *find_max(int *a, int n)` 返回 `&a[i]`",
+    "最大值重复时，只在严格大于时更新指针，这样保留第一次出现的位置",
+    "用 `p - a` 得到元素下标（两个同类型指针相减的结果是元素个数）"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（有重复最大值）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与全负数",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "小规模随机",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "n = 10000 的随机数据",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = 20000 且最大值集中在开头",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "6\n3 7 7 2 9 9\n",
+      "output": "9 4\n"
+    }
+  ]
+}

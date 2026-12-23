@@ -1,0 +1,64 @@
+{
+  "chapter": "pointer",
+  "order": 13,
+  "title": "二级指针动态二维数组",
+  "difficulty": 4,
+  "tags": [
+    "指针",
+    "二级指针",
+    "malloc"
+  ],
+  "summary": "用 int** 逐行申请二维数组，求每行与每列的和。",
+  "time_limit_ms": 2000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n, m <= 200`",
+    "`-1000 <= a[i][j] <= 1000`",
+    "行和与列和都在 int 范围内"
+  ],
+  "out_of_scope": [
+    "矩阵不会为空",
+    "不需要处理分配失败（但建议仍然检查）",
+    "输出两行，第一行 n 个数，第二行 m 个数"
+  ],
+  "hints": [
+    "`int **mat = malloc(n * sizeof(int *));` 然后 `mat[i] = malloc(m * sizeof(int));`",
+    "释放时先逐行 `free(mat[i])`，再 `free(mat)`",
+    "行和用 `mat[i][j]`，列和用同一个循环顺手累加 `col[j] += mat[i][j]`"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（2×3）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "1×1 与单行单列",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "随机 20×20",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 150×150",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "200×200 最大规模",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "2 3\n1 2 3\n4 5 6\n",
+      "output": "6 15\n5 7 9\n"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "index": 1,
+    "name": "样例",
+    "scale": "样例（5 人，k = 2）",
+    "score": 10
+  },
+  {
+    "index": 2,
+    "name": "n=1",
+    "scale": "n = 1 与 k = 1",
+    "score": 10
+  },
+  {
+    "index": 3,
+    "name": "k=1",
+    "scale": "n = 1 与 k = 1",
+    "score": 10
+  },
+  {
+    "index": 4,
+    "name": "k 大于 n",
+    "scale": "n ≤ 20 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 5,
+    "name": "小规模随机",
+    "scale": "n ≤ 20 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 6,
+    "name": "小规模随机",
+    "scale": "n ≤ 20 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 7,
+    "name": "小规模随机",
+    "scale": "n = 2000 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 8,
+    "name": "n=2000",
+    "scale": "n = 2000 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 9,
+    "name": "n=5000",
+    "scale": "n = 2000 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 10,
+    "name": "n=5000 k=2",
+    "scale": "n = 5000 的随机数据",
+    "score": 10
+  }
+]

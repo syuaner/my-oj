@@ -1,0 +1,62 @@
+[
+  {
+    "index": 1,
+    "name": "样例",
+    "scale": "样例（2 组）",
+    "score": 10
+  },
+  {
+    "index": 2,
+    "name": "n = 1",
+    "scale": "n = 1 与首尾相接",
+    "score": 10
+  },
+  {
+    "index": 3,
+    "name": "首尾相接",
+    "scale": "n = 1 与首尾相接",
+    "score": 10
+  },
+  {
+    "index": 4,
+    "name": "包含与嵌套",
+    "scale": "包含与嵌套",
+    "score": 10
+  },
+  {
+    "index": 5,
+    "name": "随机 3 组",
+    "scale": "包含与嵌套",
+    "score": 10
+  },
+  {
+    "index": 6,
+    "name": "随机 2 组小数据",
+    "scale": "包含与嵌套",
+    "score": 10
+  },
+  {
+    "index": 7,
+    "name": "3 组 × n = 1000",
+    "scale": "随机 T = 3、n = 20",
+    "score": 10
+  },
+  {
+    "index": 8,
+    "name": "2 组 × n = 100000",
+    "scale": "随机 T = 3、n = 20",
+    "score": 10
+  },
+  {
+    "index": 9,
+    "name": "全部相同",
+    "scale": "随机 T = 3、n = 20",
+    "score": 10
+  },
+  {
+    "index": 10,
+    "name": "边界坐标",
+    "scale": "T = 2、n = 100000，以及边界坐标",
+    "score": 10
+  }
+]

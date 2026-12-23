@@ -1,0 +1,62 @@
+[
+  {
+    "index": 1,
+    "name": "样例（key=1）",
+    "scale": "样例（key = 1）",
+    "score": 10
+  },
+  {
+    "index": 2,
+    "name": "n=1",
+    "scale": "n = 1 与三种 key 的小数据",
+    "score": 10
+  },
+  {
+    "index": 3,
+    "name": "key=2 小数据",
+    "scale": "n = 1 与三种 key 的小数据",
+    "score": 10
+  },
+  {
+    "index": 4,
+    "name": "key=3 小数据",
+    "scale": "n ≤ 50 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 5,
+    "name": "小规模随机",
+    "scale": "n ≤ 50 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 6,
+    "name": "小规模随机",
+    "scale": "n ≤ 50 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 7,
+    "name": "小规模随机",
+    "scale": "n = 10000 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 8,
+    "name": "n=10000 key=1",
+    "scale": "n = 10000 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 9,
+    "name": "n=20000 key=2",
+    "scale": "n = 10000 的随机数据",
+    "score": 10
+  },
+  {
+    "index": 10,
+    "name": "n=20000 key=3",
+    "scale": "n = 20000 的随机数据",
+    "score": 10
+  }
+]

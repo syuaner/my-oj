@@ -1,0 +1,40 @@
+{
+  "chapter": "basics",
+  "order": 3,
+  "title": "函数重载 maxOf",
+  "difficulty": 2,
+  "mode": "function",
+  "tags": ["函数重载", "const引用", "std::string"],
+  "summary": "为 int、double 和 std::string 实现三个同名重载函数 maxOf，返回两者中的较大值。",
+  "knowledge": ["函数重载与参数列表匹配", "值传递与 const std::string&", "字符串字典序比较"],
+  "interface": "// 你需要实现以下三个重载函数（不要写 main）\nint maxOf(int a, int b);\ndouble maxOf(double a, double b);\nstd::string maxOf(const std::string& a, const std::string& b);",
+  "forbid": [],
+  "require": [],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= q <= 10000`",
+    "整数范围 `[-10^9, 10^9]`，浮点数保留两位小数，字符串仅含不含空格的可见 ASCII 字符且长度 `<= 50`"
+  ],
+  "out_of_scope": [
+    "不考察 NaN、无穷大或非 ASCII 字符",
+    "相等时返回任意一个均可"
+  ],
+  "hints": [
+    "三个函数同名 `maxOf`，但形参类型分别为 `(int, int)`、`(double, double)` 与 `(const std::string&, const std::string&)`",
+    "`std::string` 直接支持 `>` / `<` 按字典序比较，返回 `a >= b ? a : b` 即可",
+    "不要用函数模板替代三个明确的重载签名，判题机会通过函数指针类型检查三个重载是否都存在"
+  ],
+  "starter_code": "#include <string>\n\nint maxOf(int a, int b) {\n    // TODO\n    return 0;\n}\n\ndouble maxOf(double a, double b) {\n    // TODO\n    return 0.0;\n}\n\nstd::string maxOf(const std::string& a, const std::string& b) {\n    // TODO\n    return \"\";\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（3 次查询，覆盖三种类型）", "score": 10},
+    {"tests": "2-3", "scale": "边界值（负数、相等、前缀字符串）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机查询（q ≤ 500）", "score": 10},
+    {"tests": "7-9", "scale": "较大随机查询（q ≤ 3000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（q = 10000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "3\nI -5 12\nD 3.14 2.71\nS apple banana\n", "output": "12\n3.14\nbanana\n"}
+  ]
+}

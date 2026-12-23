@@ -1,0 +1,64 @@
+{
+  "chapter": "pointer",
+  "order": 6,
+  "title": "指针版 strcpy 与 strcat",
+  "difficulty": 2,
+  "tags": [
+    "指针",
+    "字符串",
+    "复制"
+  ],
+  "summary": "用字符指针逐字节复制和拼接字符串，理解指针自增的写法。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "两个单词都只含小写字母，长度在 `1` 到 `100` 之间",
+    "两个单词用空格分隔，单词内部不含空格",
+    "拼接后的长度不超过 200"
+  ],
+  "out_of_scope": [
+    "不需要处理缓冲区溢出，数组开 256 足够",
+    "不涉及大小写转换",
+    "输入保证只有两个单词"
+  ],
+  "hints": [
+    "`while ((*dst++ = *src++) != '\\0');` 是经典的复制写法",
+    "复制完 `dst` 已经指向结尾的 `'\\0'`，正好可以从这里继续拼接",
+    "第三次输出可以用自己写的长度函数，不要调用 `strlen`"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（abc + de）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "单字符与长单词",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "随机单词组合",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "长度 100 的两个单词",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "长度 100 且内容相同的单词",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "abc de\n",
+      "output": "abc\nabcde\n5\n"
+    }
+  ]
+}

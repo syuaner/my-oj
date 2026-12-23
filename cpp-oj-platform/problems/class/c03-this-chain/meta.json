@@ -1,0 +1,43 @@
+{
+  "chapter": "class",
+  "order": 3,
+  "title": "this 指针与链式调用",
+  "difficulty": 2,
+  "mode": "function",
+  "tags": ["class", "this 指针", "链式调用", "函数重载"],
+  "summary": "实现 StringBuilder 类，通过返回 *this 引用支持字符串与整数的链式追加。",
+  "knowledge": ["返回 *this 的引用实现链式调用", "成员函数重载 append(string) 与 append(int)", "const 成员函数 str()"],
+  "interface": "// 你需要实现以下类（不要写 main）\nclass StringBuilder {\npublic:\n    StringBuilder& append(const std::string& s);\n    StringBuilder& append(int x);\n    std::string str() const;\n    void clear();\n};",
+  "forbid": [],
+  "require": [
+    {"pattern": "\\bclass\\s+StringBuilder\\b", "message": "请使用 class 定义 StringBuilder 类"},
+    {"pattern": "\\*\\s*this\\b", "message": "请通过 return *this; 返回当前对象引用以支持链式调用"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= Q <= 2000`",
+    "单次追加的字符串不含空白，长度 `<= 50`",
+    "`-1000000000 <= x <= 1000000000`"
+  ],
+  "out_of_scope": [
+    "输入字符串不包含空格或换行，直接拼接即可",
+    "内部可以直接使用 `std::string` 存储缓冲区"
+  ],
+  "hints": [
+    "`append` 修改内部 `std::string` 成员后，末尾写 `return *this;`，返回类型必须是 `StringBuilder&`（不能漏掉 `&`）",
+    "`append(int x)` 可调用 `std::to_string(x)` 将整数转为字符串再追加"
+  ],
+  "starter_code": "#include <string>\n\nclass StringBuilder {\npublic:\n    StringBuilder& append(const std::string& s) {\n        // TODO\n        return *this;\n    }\n\n    StringBuilder& append(int x) {\n        // TODO\n        return *this;\n    }\n\n    std::string str() const {\n        // TODO\n        return \"\";\n    }\n\n    void clear() {\n        // TODO\n    }\n\nprivate:\n    std::string buf_;\n};\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（单步与链式调用）", "score": 10},
+    {"tests": "2-3", "scale": "空串、负数与多次 clear（Q ≤ 20）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机操作（Q ≤ 300）", "score": 10},
+    {"tests": "7-9", "scale": "较大随机链式调用（Q ≤ 1200）", "score": 10},
+    {"tests": "10", "scale": "最大规模（Q = 2000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "6\nCHAIN user_ 42 _ok\nSHOW\nI -7\nSHOW\nCLEAR\nSHOW\n", "output": "[user_42_ok]\n[user_42_ok-7]\n[]\n"}
+  ]
+}

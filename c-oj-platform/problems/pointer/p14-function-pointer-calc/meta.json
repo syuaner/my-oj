@@ -1,0 +1,66 @@
+{
+  "chapter": "pointer",
+  "order": 14,
+  "title": "函数指针计算器",
+  "difficulty": 3,
+  "tags": [
+    "指针",
+    "函数指针",
+    "运算符"
+  ],
+  "summary": "用函数指针表把运算符映射到函数，实现一个简单的计算器。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 1000`",
+    "`-10^9 <= a, b <= 10^9`",
+    "`op` 只会是 `+`、`-`、`*`、`/`、`%`",
+    "`/` 和 `%` 保证 `b != 0`",
+    "所有结果都在 long long 范围内"
+  ],
+  "out_of_scope": [
+    "不需要处理除零",
+    "除法向零取整，取模结果的符号与被除数相同（与 C 语言一致）",
+    "表达式没有括号，每行只有一个运算"
+  ],
+  "hints": [
+    "`typedef long long (*BinOp)(long long, long long);`",
+    "把 `{'+', add}` 这样的结构体放进数组，遍历查找运算符",
+    "找到后调用 `entry.fn(a, b)`，和普通函数调用写法一致"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（四则运算）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "零与单位值",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "负数除法与取模",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 200 条表达式",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = 1000 且包含边界值",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "2\n7 + 5\n-7 / 2\n",
+      "output": "12\n-3\n"
+    }
+  ]
+}

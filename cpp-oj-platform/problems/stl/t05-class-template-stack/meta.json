@@ -1,0 +1,47 @@
+{
+  "chapter": "stl",
+  "order": 5,
+  "title": "类模板 Stack 与异常处理",
+  "difficulty": 4,
+  "mode": "function",
+  "tags": ["类模板", "Stack", "异常处理", "std::out_of_range", "vector"],
+  "summary": "实现类模板 Stack<T>，提供 push/pop/top/size/empty 接口，并在空栈 pop 或 top 时抛出 std::out_of_range。",
+  "knowledge": ["类模板 template <class T> class Stack", "const 成员函数与返回类型", "throw std::out_of_range(\"empty stack\")", "try/catch 捕获标准异常"],
+  "interface": "// 你需要实现以下类模板（不要写 main）\ntemplate <class T>\nclass Stack {\npublic:\n    void push(const T& x);\n    void pop();               // 空栈时抛出 std::out_of_range(\"empty stack\")\n    const T& top() const;     // 空栈时抛出 std::out_of_range(\"empty stack\")\n    std::size_t size() const;\n    bool empty() const;\n};",
+  "forbid": [],
+  "require": [
+    {"pattern": "\\btemplate\\b", "message": "本题考察类模板，请使用 template 定义 Stack<T>"},
+    {"pattern": "\\bout_of_range\\b", "message": "空栈调用 pop() 或 top() 时请抛出 std::out_of_range"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= q1, q2 <= 50000`",
+    "指令包括 `PUSH x`、`POP`、`TOP`、`SIZE`、`EMPTY`",
+    "空栈调用 `pop()` 或 `top()` 时必须抛出 `std::out_of_range(\"empty stack\")`"
+  ],
+  "out_of_scope": [
+    "不需要手动管理底层裸数组，推荐直接使用 `std::vector<T>` 作为底层容器",
+    "不需要编写 `main` 函数与 `try/catch`，异常捕获与输入输出由判题机完成"
+  ],
+  "hints": [
+    "包含 `<stdexcept>` 和 `<vector>`，在 `Stack<T>` 内部维护私有成员 `std::vector<T> data_;`",
+    "`pop()` 与 `top() const` 开头先检查 `if (data_.empty()) throw std::out_of_range(\"empty stack\");`",
+    "`top() const`、`size() const`、`empty() const` 别忘了加 `const` 修饰，判题机可能会在 `const Stack<T>&` 上调用它们"
+  ],
+  "starter_code": "#include <cstddef>\n#include <stdexcept>\n#include <vector>\n\ntemplate <class T>\nclass Stack {\n    std::vector<T> data_;\npublic:\n    void push(const T& x) {\n        // TODO\n    }\n    void pop() {\n        // TODO: 空栈时 throw std::out_of_range(\"empty stack\");\n    }\n    const T& top() const {\n        // TODO: 空栈时 throw std::out_of_range(\"empty stack\");\n    }\n    std::size_t size() const {\n        // TODO\n        return 0;\n    }\n    bool empty() const {\n        // TODO\n        return true;\n    }\n};\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（int 栈与 string 栈混合操作与异常）", "score": 10},
+    {"tests": "2-4", "scale": "边界情况（连续空栈异常 / 反复清空再入栈）", "score": 10},
+    {"tests": "5-7", "scale": "中等随机指令（q ≤ 500）", "score": 10},
+    {"tests": "8-9", "scale": "较大规模（q ≤ 10000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（q1 = 50000, q2 = 50000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "6\nEMPTY\nTOP\nPUSH 10\nPUSH 20\nTOP\nSIZE\n5\nPUSH hello\nTOP\nPOP\nPOP\nEMPTY\n",
+      "output": "true\nerror\n20\n2\nhello\nerror\ntrue\n"
+    }
+  ]
+}

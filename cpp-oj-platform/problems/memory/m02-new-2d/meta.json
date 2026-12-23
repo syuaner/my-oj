@@ -1,0 +1,42 @@
+{
+  "chapter": "memory",
+  "order": 2,
+  "title": "new[] 动态二维数组",
+  "difficulty": 2,
+  "mode": "function",
+  "tags": ["new[]", "delete[]", "二级指针", "内存检查"],
+  "summary": "实现 make2D 与 free2D，用 new[]/delete[] 正确申请和释放二维动态数组。",
+  "knowledge": ["new int*[r] 与 new int[c]", "delete[] 的逆序释放", "内存泄漏与配对检查"],
+  "interface": "// 你需要实现以下两个函数（不要写 main）\nint** make2D(int r, int c);\nvoid free2D(int** p, int r);",
+  "forbid": [
+    {"pattern": "\\b(malloc|calloc|realloc|free)\\s*\\(", "message": "本题考察 C++ 动态内存，请使用 new[] / delete[]，不要使用 malloc/calloc/realloc/free"}
+  ],
+  "require": [],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= r, c <= 200`",
+    "`-1000 <= mat[i][j] <= 1000`",
+    "判题机将检查是否发生内存泄漏、重复释放或 `new[]`/`delete` 混用"
+  ],
+  "out_of_scope": [
+    "保证 $r \\ge 1, c \\ge 1$，不考察 `r == 0` 或 `c == 0` 的空矩阵",
+    "若 `free2D` 收到 `nullptr`，直接返回即可"
+  ],
+  "hints": [
+    "`make2D` 先用 `int** p = new int*[r];` 申请行指针数组，再循环 `p[i] = new int[c]{};`",
+    "`free2D` 必须先逐行 `delete[] p[i];`，最后再 `delete[] p;`；切勿用 `delete p[i]`（缺少 `[]`）"
+  ],
+  "starter_code": "// 实现动态二维数组的分配与释放（无需写 main）\nint** make2D(int r, int c) {\n    // TODO: 使用 new[] 分配 r 行 c 列\n    return nullptr;\n}\n\nvoid free2D(int** p, int r) {\n    // TODO: 使用 delete[] 逆序释放\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（2×3）", "score": 10},
+    {"tests": "2-3", "scale": "1×1 与单行/单列", "score": 10},
+    {"tests": "4-6", "scale": "中等随机矩阵（20×30）", "score": 10},
+    {"tests": "7-9", "scale": "较大矩阵（120×120）", "score": 10},
+    {"tests": "10", "scale": "最大规模（200×200）", "score": 10}
+  ],
+  "samples": [
+    {"input": "2 3\n1 2 3\n4 5 6\n", "output": "6 15\n5 7 9\n1 4\n2 5\n3 6\n"}
+  ]
+}

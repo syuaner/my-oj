@@ -1,0 +1,66 @@
+{
+  "chapter": "acm",
+  "order": 9,
+  "title": "偶数求和",
+  "difficulty": 2,
+  "tags": [
+    "多组数据",
+    "分组",
+    "平均值"
+  ],
+  "summary": "把 2,4,6…每 m 个分成一组，输出各组平均值。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 100`，`1 <= m <= 100`",
+    "数列为 `2, 4, 6, ..., 2n`",
+    "每 `m` 个连续项为一组，最后一组可能不足 `m` 个",
+    "数据组数不超过 `1000`，读到 EOF 为止",
+    "每组平均值一定是整数"
+  ],
+  "out_of_scope": [
+    "不需要输出组数",
+    "不需要保留小数",
+    "最后一组按实际元素个数求平均"
+  ],
+  "hints": [
+    "第 i 项是 `2*i`（i 从 1 开始）",
+    "按 `start = 1, 1+m, 1+2m, ...` 分组，注意最后一组右端点取 `min(n, start+m-1)`",
+    "平均值用整数除法即可，和一定是元素个数 × 中间项"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（n=3, m=2）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "单个数与整组",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "最后一组不足 m",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 50–500 组",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "1000 组与 n=100",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "3 2\n",
+      "output": "3 6\n"
+    }
+  ]
+}

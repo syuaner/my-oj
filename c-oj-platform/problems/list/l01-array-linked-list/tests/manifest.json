@@ -1,0 +1,62 @@
+[
+  {
+    "index": 1,
+    "name": "样例",
+    "scale": "样例（5 人）",
+    "score": 10
+  },
+  {
+    "index": 2,
+    "name": "n=1",
+    "scale": "n = 1 与两人队伍",
+    "score": 10
+  },
+  {
+    "index": 3,
+    "name": "两人队伍",
+    "scale": "n = 1 与两人队伍",
+    "score": 10
+  },
+  {
+    "index": 4,
+    "name": "随机队列",
+    "scale": "随机 20 人",
+    "score": 10
+  },
+  {
+    "index": 5,
+    "name": "随机队列",
+    "scale": "随机 20 人",
+    "score": 10
+  },
+  {
+    "index": 6,
+    "name": "随机队列",
+    "scale": "随机 20 人",
+    "score": 10
+  },
+  {
+    "index": 7,
+    "name": "10000 人",
+    "scale": "随机 10000 人",
+    "score": 10
+  },
+  {
+    "index": 8,
+    "name": "10000 人",
+    "scale": "随机 10000 人",
+    "score": 10
+  },
+  {
+    "index": 9,
+    "name": "20000 人",
+    "scale": "随机 10000 人",
+    "score": 10
+  },
+  {
+    "index": 10,
+    "name": "20000 人顺序队列",
+    "scale": "随机 20000 人",
+    "score": 10
+  }
+]

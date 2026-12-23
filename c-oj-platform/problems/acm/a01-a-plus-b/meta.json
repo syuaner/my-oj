@@ -1,0 +1,65 @@
+{
+  "chapter": "acm",
+  "order": 1,
+  "title": "A+B Problem（多组数据）",
+  "difficulty": 1,
+  "tags": [
+    "多组数据",
+    "EOF",
+    "读入"
+  ],
+  "summary": "最经典的入门题：每行两个整数，读到文件结束，逐行输出和。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`-10^9 <= a, b <= 10^9`",
+    "输入包含 `1` 到 `1000` 组数据，每行恰好两个整数",
+    "读到文件结束（EOF）为止，没有组数前缀",
+    "结果用 `long long` 保存更稳妥"
+  ],
+  "out_of_scope": [
+    "不会用 `0 0` 表示输入结束",
+    "不会出现空行或非法字符",
+    "不需要输出组号或空行"
+  ],
+  "hints": [
+    "`while (scanf(\"%lld %lld\", &a, &b) == 2)` 是 ACM 题读取多组数据的标准写法",
+    "`scanf` 返回成功读入的变量个数，读到 EOF 时返回 `EOF`（负数）",
+    "不要用 `for` 循环写死组数——题目没有告诉你有多少组"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（3 组）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "单组与负数",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "随机 5–20 组",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 300–500 组",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "1000 组边界值",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "1 2\n3 4\n5 6\n",
+      "output": "3\n7\n11\n"
+    }
+  ]
+}

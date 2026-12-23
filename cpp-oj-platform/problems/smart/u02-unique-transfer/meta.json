@@ -1,0 +1,57 @@
+{
+  "chapter": "smart",
+  "order": 2,
+  "title": "unique_ptr 任务所有权转移",
+  "difficulty": 3,
+  "mode": "full",
+  "tags": ["unique_ptr", "make_unique", "std::move", "vector"],
+  "summary": "用 std::vector<std::unique_ptr<Task>> 维护两个任务队列，模拟任务的添加、std::move 转移、丢弃与展示。",
+  "knowledge": [
+    "std::vector 存放 std::unique_ptr",
+    "std::make_unique 创建堆对象",
+    "std::move 在容器间转移独占所有权",
+    "pop_back 自动析构被移除的 unique_ptr"
+  ],
+  "interface": "",
+  "forbid": [
+    {"pattern": "\\bnew\\b", "message": "本题考察智能指针，请使用 std::make_unique，不要直接使用 new"},
+    {"pattern": "\\bdelete\\b", "message": "本题由 std::unique_ptr 自动管理内存，不要手动写 delete"}
+  ],
+  "require": [
+    {"pattern": "\\bmake_unique\\b", "message": "请使用 std::make_unique 创建 Task 对象"},
+    {"pattern": "\\bmove\\b", "message": "请使用 std::move 转移 unique_ptr 的所有权"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= q <= 50000`",
+    "队列编号 `q, from, to` 均属于 `{0, 1}`",
+    "`1 <= id <= 10^9`，任务名称 `name` 为长度 1~20 的不含空白字符串",
+    "所有 `SHOW` 命令输出的任务总数不超过 `40000`"
+  ],
+  "out_of_scope": [
+    "若 `MOVE from to` 中 `from` 队列为空，或 `DROP q` 中 `q` 队列为空，直接忽略",
+    "若 `MOVE from to` 中 `from == to`，队列内容保持不变"
+  ],
+  "hints": [
+    "定义 `struct Task { int id; std::string name; };` 并用 `std::vector<std::unique_ptr<Task>> queues[2];`",
+    "`ADD` 时：`queues[q].push_back(std::make_unique<Task>(Task{id, name}));`",
+    "`MOVE from to` 时：先判断 `!queues[from].empty()` 且 `from != to`，再 `queues[to].push_back(std::move(queues[from].back())); queues[from].pop_back();`",
+    "`SHOW` 遍历时使用 `const auto& t : queues[q]`（必须用引用，因为 `unique_ptr` 不能拷贝）"
+  ],
+  "starter_code": "#include <iostream>\n#include <memory>\n#include <string>\n#include <utility>\n#include <vector>\nusing namespace std;\n\nstruct Task {\n    int id;\n    string name;\n};\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // TODO: 维护两个 std::vector<std::unique_ptr<Task>> 并处理命令序列\n    return 0;\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（q = 8）", "score": 10},
+    {"tests": "2-3", "scale": "空队列与自转移边界（q ≤ 30）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机命令（q ≤ 2000）", "score": 10},
+    {"tests": "7-9", "scale": "大量转移与丢弃（q ≤ 20000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（q = 50000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "8\nADD 0 101 build\nADD 0 102 test\nADD 1 201 deploy\nMOVE 0 1\nSHOW 0\nSHOW 1\nDROP 1\nSHOW 1\n",
+      "output": "101:build\n201:deploy 102:test\n201:deploy\n"
+    }
+  ]
+}

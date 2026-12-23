@@ -1,0 +1,47 @@
+{
+  "chapter": "inherit",
+  "order": 5,
+  "title": "多态表达式树与递归析构",
+  "difficulty": 5,
+  "mode": "function",
+  "tags": ["多态", "抽象基类", "虚析构", "递归树", "内存检查"],
+  "summary": "设计抽象基类 Expr 与 Num、Add、Mul、Neg 派生类，实现前缀表达式解析函数 parse(std::istream&) 并通过虚析构递归释放整棵树。",
+  "knowledge": ["多态树形结构（组合模式）", "虚析构函数触发子树递归 delete", "递归下降解析前缀表达式", "memcheck 泄漏检测"],
+  "interface": "// 你需要定义以下类与函数（不要写 main）\nclass Expr {\npublic:\n    virtual ~Expr() = default;\n    virtual long long eval() const = 0;\n};\n\nclass Num : public Expr { /* 整数常量节点 */ };\nclass Add : public Expr { /* 二元加法节点，析构时需 delete 左右子节点 */ };\nclass Mul : public Expr { /* 二元乘法节点，析构时需 delete 左右子节点 */ };\nclass Neg : public Expr { /* 一元取负节点，析构时需 delete 子节点 */ };\n\nExpr* parse(std::istream& in);",
+  "forbid": [],
+  "require": [
+    {"pattern": "\\bvirtual\\b", "message": "Expr 必须使用 virtual 声明虚析构函数与纯虚函数 eval()"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= T <= 50`，每行一个合法的前缀表达式",
+    "每个表达式的节点总数不超过 `1000`，所有中间结果和最终结果均在 `long long` 范围内",
+    "运算符包括 `+`（加法）、`*`（乘法）、`~`（一元取负），数字为带符号整数，所有 token 以空格分隔",
+    "判题机在每组测试中只对根节点执行一次 `delete root;`，并检查整棵树是否完全释放无泄漏"
+  ],
+  "out_of_scope": [
+    "输入保证均为合法的前缀表达式，不考察语法错误或空输入",
+    "不考察除法或括号"
+  ],
+  "hints": [
+    "`parse(std::istream& in)` 读入一个 `std::string tok`：如果是 `+` 或 `*`，递归调用两次 `parse(in)` 构造左右子树；如果是 `~`，递归调用一次 `parse(in)`；否则用 `std::stoll(tok)` 构造 `new Num(...)`",
+    "注意：C++ 函数参数求值顺序在 C++17 前未指定，即使是 C++17 也建议先写 `Expr* l = parse(in); Expr* r = parse(in); return new Add(l, r);`，不要写成 `new Add(parse(in), parse(in))`",
+    "`Add`、`Mul` 的析构函数必须 `delete left_; delete right_;`，`Neg` 的析构函数必须 `delete child_;`，配合 `Expr` 的虚析构即可在 `delete root` 时递归释放整棵树"
+  ],
+  "starter_code": "#include <istream>\n#include <string>\n\nclass Expr {\npublic:\n    virtual ~Expr() = default;\n    virtual long long eval() const = 0;\n};\n\nclass Num : public Expr {\n    // TODO\n};\n\nclass Add : public Expr {\n    // TODO: 别忘了在析构函数中 delete 左右子节点\n};\n\nclass Mul : public Expr {\n    // TODO: 别忘了在析构函数中 delete 左右子节点\n};\n\nclass Neg : public Expr {\n    // TODO: 别忘了在析构函数中 delete 子节点\n};\n\nExpr* parse(std::istream& in) {\n    // TODO: 从输入流递归解析一个前缀表达式并返回根节点\n    return nullptr;\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（+、*、~ 组合）", "score": 10},
+    {"tests": "2-4", "scale": "单节点、纯取负链与负数常量", "score": 10},
+    {"tests": "5-7", "scale": "中等深度随机表达式树（节点 ≤ 60）", "score": 10},
+    {"tests": "8-9", "scale": "大数 long long 运算与深层嵌套", "score": 10},
+    {"tests": "10", "scale": "最大规模（T = 50，每棵树数百节点）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "3\n+ 3 * 4 5\n~ 7\n* + 2 3 ~ + 1 4\n",
+      "output": "23\n-7\n-25\n"
+    }
+  ]
+}

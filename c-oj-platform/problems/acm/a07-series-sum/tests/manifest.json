@@ -1,0 +1,62 @@
+[
+  {
+    "index": 1,
+    "name": "样例",
+    "scale": "样例（2 项）",
+    "score": 10
+  },
+  {
+    "index": 2,
+    "name": "n = 1，m = 1",
+    "scale": "单个数与 m = 1",
+    "score": 10
+  },
+  {
+    "index": 3,
+    "name": "小 n 大 m",
+    "scale": "单个数与 m = 1",
+    "score": 10
+  },
+  {
+    "index": 4,
+    "name": "随机 50 组",
+    "scale": "小 n 大 m",
+    "score": 10
+  },
+  {
+    "index": 5,
+    "name": "随机 50 组",
+    "scale": "小 n 大 m",
+    "score": 10
+  },
+  {
+    "index": 6,
+    "name": "随机 50 组",
+    "scale": "小 n 大 m",
+    "score": 10
+  },
+  {
+    "index": 7,
+    "name": "随机 500 组",
+    "scale": "随机 50–500 组",
+    "score": 10
+  },
+  {
+    "index": 8,
+    "name": "随机 500 组（二）",
+    "scale": "随机 50–500 组",
+    "score": 10
+  },
+  {
+    "index": 9,
+    "name": "n = 10000",
+    "scale": "随机 50–500 组",
+    "score": 10
+  },
+  {
+    "index": 10,
+    "name": "1000 组",
+    "scale": "n = 10000 与 1000 组",
+    "score": 10
+  }
+]

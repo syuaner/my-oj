@@ -1,0 +1,46 @@
+{
+  "chapter": "class",
+  "order": 7,
+  "title": "链式栈与禁止拷贝",
+  "difficulty": 3,
+  "mode": "function",
+  "tags": ["class", "链表", "栈", "= delete", "RAII", "内存检查"],
+  "summary": "使用内部链式结点实现 Stack 类，析构函数释放全部结点，并用 = delete 显式禁止拷贝。",
+  "knowledge": ["RAII：析构函数自动回收链表结点", "使用 = delete 禁止拷贝构造与拷贝赋值", "编译期类型特征 static_assert 检查"],
+  "interface": "// 你需要实现以下类（不要写 main）\nclass Stack {\npublic:\n    Stack();\n    ~Stack();\n    Stack(const Stack&) = delete;\n    Stack& operator=(const Stack&) = delete;\n    void push(int x);\n    void pop();\n    int top() const;\n    int size() const;\n    bool empty() const;\n};",
+  "forbid": [
+    {"pattern": "\\b(malloc|calloc|realloc|free)\\s*\\(", "message": "本题考察 C++ 动态内存，请使用 new / delete，不要使用 malloc/calloc/realloc/free"},
+    {"pattern": "\\b(vector|stack|list|deque)\\b", "message": "本题要求手写链式栈，请不要使用 STL 容器"}
+  ],
+  "require": [
+    {"pattern": "\\bclass\\s+Stack\\b", "message": "请使用 class 定义 Stack 类"},
+    {"pattern": "=\\s*delete\\b", "message": "请使用 = delete 显式禁止拷贝构造与拷贝赋值"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= Q <= 50000`",
+    "`-1000000000 <= x <= 1000000000`",
+    "判题机将用 `static_assert` 检查 `Stack` 不可拷贝构造与不可拷贝赋值，并在栈非空离开作用域时检查零内存泄漏"
+  ],
+  "out_of_scope": [
+    "`top()` 调用保证栈非空；`pop()` 在栈为空时忽略即可",
+    "不要求实现移动构造与移动赋值"
+  ],
+  "hints": [
+    "在 `Stack` 的 `private` 区定义嵌套结点 `struct Node { int val; Node* next; };`，维护 `Node* head_ = nullptr; int size_ = 0;`",
+    "析构函数 `~Stack()` 直接循环 `while (!empty()) pop();` 即可自动清空全部剩余结点，无需调用方手动清理"
+  ],
+  "starter_code": "class Stack {\npublic:\n    Stack() = default;\n    Stack(const Stack&) = delete;\n    Stack& operator=(const Stack&) = delete;\n\n    ~Stack() {\n        // TODO: 释放所有剩余结点\n    }\n\n    void push(int x) {\n        // TODO\n    }\n\n    void pop() {\n        // TODO\n    }\n\n    int top() const {\n        // TODO\n        return 0;\n    }\n\n    int size() const { return size_; }\n    bool empty() const { return size_ == 0; }\n\nprivate:\n    struct Node {\n        int val;\n        Node* next;\n    };\n    Node* head_ = nullptr;\n    int size_ = 0;\n};\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（入栈/出栈/查询/离开作用域释放）", "score": 10},
+    {"tests": "2-3", "scale": "空栈 pop 与栈非空析构泄漏检测", "score": 10},
+    {"tests": "4-6", "scale": "中等随机操作（Q ≤ 2000）", "score": 10},
+    {"tests": "7-9", "scale": "较大随机操作（Q ≤ 20000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（Q = 50000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "8\nEMPTY\nPUSH 10\nPUSH 20\nTOP\nSIZE\nPOP\nTOP\nEMPTY\n", "output": "1\n20\n2\n10\n0\n"}
+  ]
+}

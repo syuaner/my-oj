@@ -1,0 +1,66 @@
+{
+  "chapter": "list",
+  "order": 9,
+  "title": "双向链表的插入与删除",
+  "difficulty": 4,
+  "tags": [
+    "链表",
+    "双向链表",
+    "prev/next"
+  ],
+  "summary": "同时维护 prev 和 next，练习双向链表插入、删除以及反向遍历。",
+  "time_limit_ms": 1500,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n, q <= 5000`",
+    "链表中所有值互不相同，范围是 `1` 到 `10^9`",
+    "`L x y` / `R x y` / `D x` 中的 x 一定存在，新值 y 不与任何结点重复",
+    "`Q k` 保证 k 不超过当前长度",
+    "操作后链表长度至少为 1"
+  ],
+  "out_of_scope": [
+    "不需要判断 x 是否存在",
+    "不需要处理删除后链表为空",
+    "下标从 1 开始计数"
+  ],
+  "hints": [
+    "每个结点保存 `prev` 和 `next`，插入时要改四处指针",
+    "在 x 左侧插入：先处理 `x->prev`，再处理 x 的 prev 指针，最后让 x->prev = 新结点",
+    "删除时要记得更新 `head`/`tail`；最后从 `tail` 沿 `prev` 反向输出验证"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（5 次操作）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与只查询",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "n、q ≤ 30 的随机操作",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "n = q = 2000 的随机操作",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = q = 5000 的随机操作",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "4 5\n10 20 30 40\nQ 2\nL 20 15\nR 30 35\nD 10\nQ 5\n",
+      "output": "20\n40\n15 20 30 35 40\n40 35 30 20 15\n"
+    }
+  ]
+}

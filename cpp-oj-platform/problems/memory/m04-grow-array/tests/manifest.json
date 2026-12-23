@@ -1,0 +1,62 @@
+[
+  {
+    "index": 1,
+    "name": "样例",
+    "scale": "样例（基本操作）",
+    "score": 10
+  },
+  {
+    "index": 2,
+    "name": "空数组 pop 边界",
+    "scale": "空数组 pop 与小规模边界（Q ≤ 30）",
+    "score": 10
+  },
+  {
+    "index": 3,
+    "name": "小规模扩容验证",
+    "scale": "空数组 pop 与小规模边界（Q ≤ 30）",
+    "score": 10
+  },
+  {
+    "index": 4,
+    "name": "中等随机 #1",
+    "scale": "中等随机混合操作（Q ≤ 5000）",
+    "score": 10
+  },
+  {
+    "index": 5,
+    "name": "中等随机 #2",
+    "scale": "中等随机混合操作（Q ≤ 5000）",
+    "score": 10
+  },
+  {
+    "index": 6,
+    "name": "中等随机 #3",
+    "scale": "中等随机混合操作（Q ≤ 5000）",
+    "score": 10
+  },
+  {
+    "index": 7,
+    "name": "大批量 push n=10000",
+    "scale": "大批量连续 push 检测倍增扩容（Q ≤ 50000）",
+    "score": 10
+  },
+  {
+    "index": 8,
+    "name": "大批量 push n=30000",
+    "scale": "大批量连续 push 检测倍增扩容（Q ≤ 50000）",
+    "score": 10
+  },
+  {
+    "index": 9,
+    "name": "大批量 push n=50000",
+    "scale": "大批量连续 push 检测倍增扩容（Q ≤ 50000）",
+    "score": 10
+  },
+  {
+    "index": 10,
+    "name": "最大规模混合",
+    "scale": "最大规模混合操作（Q = 100000）",
+    "score": 10
+  }
+]

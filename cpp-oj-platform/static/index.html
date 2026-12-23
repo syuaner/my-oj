@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPP-OJ · C→C++ 过渡训练</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2300599C'/><text x='32' y='43' font-size='26' font-weight='bold' font-family='monospace' text-anchor='middle' fill='white'>C++</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <button id="drawerToggle" class="icon-btn drawer-toggle" title="打开/收起章节导航" aria-label="章节导航">☰</button>
+    <a class="brand" href="#/">
+      <div class="logo">C++</div>
+      <div class="brand-text">
+        <h1>CPP-OJ</h1>
+        <p>C → C++ 过渡训练</p>
+      </div>
+    </a>
+  </div>
+
+  <div class="topbar-right">
+    <div class="progress-pill" id="topProgress" title="总通过进度">0 / 0</div>
+    <label class="search">
+      <span class="search-icon">⌕</span>
+      <input id="searchInput" type="search" placeholder="搜索题目 / 标签" autocomplete="off">
+    </label>
+    <button id="themeToggle" class="icon-btn" title="切换深浅色主题" aria-label="切换主题">◐</button>
+  </div>
+</header>
+
+<div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+<div class="shell">
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div class="filters" id="filterBar">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="todo">未通过</button>
+        <button class="chip" data-filter="done">已通过</button>
+      </div>
+      <button id="drawerClose" class="icon-btn small drawer-close" aria-label="关闭导航">✕</button>
+    </div>
+    <div class="drawer-scroll" id="chapterList"></div>
+    <div class="drawer-foot">
+      <span id="compilerInfo" class="compiler-info">判题机：g++</span>
+      <button id="resetProgress" class="link-btn" title="清空本机所有做题记录">重置进度</button>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="loading-box">正在加载题库…</div>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

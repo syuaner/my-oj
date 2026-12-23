@@ -1,0 +1,66 @@
+{
+  "chapter": "struct",
+  "order": 6,
+  "title": "三关键字排序",
+  "difficulty": 3,
+  "tags": [
+    "结构体",
+    "排序",
+    "多关键字",
+    "qsort"
+  ],
+  "summary": "按班级升序、分数降序、姓名升序三重规则排序，练习比较函数的写法。",
+  "time_limit_ms": 1500,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 20000`",
+    "姓名只含小写英文字母，长度不超过 10，且互不相同",
+    "`1 <= class <= 20`",
+    "`0 <= score <= 750`"
+  ],
+  "out_of_scope": [
+    "姓名互不相同，因此排序结果唯一",
+    "不需要输出班级分组标题，逐行输出即可",
+    "输入格式保证正确"
+  ],
+  "hints": [
+    "比较函数中按优先级依次判断：先比班级，再比分数，最后比姓名",
+    "班级升序：`a->cls - b->cls`；分数降序：`b->score - a->score`",
+    "注意分数差最大 750，不会溢出 int；但写 `b->score - a->score` 时要确认方向"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（n = 4）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与完全相同的三元组（姓名不同）",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "n ≤ 50 的随机数据",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "n = 5000 与 20000 的随机数据",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = 20000 的同班同分数据",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "4\namy 2 600\nbob 1 500\ncarl 2 600\ndave 1 500\n",
+      "output": "1 bob 500\n1 dave 500\n2 amy 600\n2 carl 600\n"
+    }
+  ]
+}

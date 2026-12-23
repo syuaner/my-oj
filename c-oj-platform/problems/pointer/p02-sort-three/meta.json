@@ -1,0 +1,62 @@
+{
+  "chapter": "pointer",
+  "order": 2,
+  "title": "三个数的排序（指针版）",
+  "difficulty": 1,
+  "tags": [
+    "指针",
+    "函数参数",
+    "比较"
+  ],
+  "summary": "用三个指针参数把三个数排成升序，练习指针之间的比较与交换。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`-10^9 <= a, b, c <= 10^9`",
+    "三个整数在同一行输入"
+  ],
+  "out_of_scope": [
+    "不需要处理相等以外的特殊情况",
+    "整数比较不会溢出"
+  ],
+  "hints": [
+    "写 `void sort3(int *a, int *b, int *c)`，内部调用已经写好的 `swap`",
+    "先用两两比较把最小值换到 `*a`，再处理 `*b` 和 `*c`",
+    "注意所有比较都用解引用后的值"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（3 1 2）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "三个数相同与已经有序",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "含负数的小数据",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机整数",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "±10^9 的极端值",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "3 1 2\n",
+      "output": "1 2 3\n"
+    }
+  ]
+}

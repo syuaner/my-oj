@@ -1,0 +1,45 @@
+{
+  "chapter": "inherit",
+  "order": 3,
+  "title": "继承与组合的构造析构顺序",
+  "difficulty": 3,
+  "mode": "function",
+  "tags": ["构造函数", "析构函数", "虚析构", "组合", "继承"],
+  "summary": "实现 Base、Member、Derived 三个类，在构造与析构函数中按规范打印日志，验证栈对象与基类指针管理堆对象的生命周期顺序。",
+  "knowledge": ["继承体系中的构造顺序：基类 -> 成员 -> 派生类", "析构顺序与构造顺序严格相反", "通过基类指针 delete 时虚析构的作用"],
+  "interface": "// 你需要定义以下三个类（不要写 main）\nclass Base {\npublic:\n    Base();            // 打印 \"Base ctor\\n\"\n    virtual ~Base();   // 打印 \"Base dtor\\n\"\n};\n\nclass Member {\npublic:\n    Member();          // 打印 \"Member ctor\\n\"\n    ~Member();         // 打印 \"Member dtor\\n\"\n};\n\nclass Derived : public Base {\n    Member m_;\npublic:\n    Derived();         // 打印 \"Derived ctor\\n\"\n    ~Derived() override; // 打印 \"Derived dtor\\n\"\n};",
+  "forbid": [],
+  "require": [
+    {"pattern": "\\bvirtual\\b", "message": "Base 必须使用 virtual 声明虚析构函数，以保证通过 Base* delete 时完整调用派生类析构函数"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "exact",
+  "constraints": [
+    "`1 <= q <= 200`",
+    "每条命令为 `STACK`、`HEAP`、`BASE` 或 `BATCH k`（`1 <= k <= 10`）"
+  ],
+  "out_of_scope": [
+    "不考察拷贝构造与移动构造",
+    "不要在构造函数中手动调用析构函数或额外打印其他字符"
+  ],
+  "hints": [
+    "构造顺序固定为：先基类 `Base`，再成员对象 `Member`，最后派生类 `Derived` 函数体",
+    "析构顺序严格相反：先 `Derived` 函数体，再成员对象 `Member`，最后基类 `Base`",
+    "注意字符串拼写和大小写：`Base ctor` / `Member ctor` / `Derived ctor` 与 `Derived dtor` / `Member dtor` / `Base dtor`，每行以 `\\n` 结尾"
+  ],
+  "starter_code": "#include <iostream>\n\nclass Base {\npublic:\n    Base() {\n        // TODO: 打印 \"Base ctor\\n\"\n    }\n    virtual ~Base() {\n        // TODO: 打印 \"Base dtor\\n\"\n    }\n};\n\nclass Member {\npublic:\n    Member() {\n        // TODO: 打印 \"Member ctor\\n\"\n    }\n    ~Member() {\n        // TODO: 打印 \"Member dtor\\n\"\n    }\n};\n\nclass Derived : public Base {\n    Member m_;\npublic:\n    Derived() {\n        // TODO: 打印 \"Derived ctor\\n\"\n    }\n    ~Derived() override {\n        // TODO: 打印 \"Derived dtor\\n\"\n    }\n};\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（STACK + HEAP 各一次）", "score": 10},
+    {"tests": "2-4", "scale": "单一命令测试（仅 BASE / 仅 STACK / 仅 HEAP）", "score": 10},
+    {"tests": "5-7", "scale": "混合命令与 BATCH 批量堆对象", "score": 10},
+    {"tests": "8-9", "scale": "中等长度命令序列（q ≤ 80）", "score": 10},
+    {"tests": "10", "scale": "最大规模（q = 200）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "2\nSTACK\nHEAP\n",
+      "output": "Base ctor\nMember ctor\nDerived ctor\nDerived dtor\nMember dtor\nBase dtor\nBase ctor\nMember ctor\nDerived ctor\nDerived dtor\nMember dtor\nBase dtor\n"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "chapter": "class",
+  "order": 1,
+  "title": "矩形类与封装",
+  "difficulty": 1,
+  "mode": "function",
+  "tags": ["class", "封装", "构造函数", "const 成员函数"],
+  "summary": "编写封装宽高数据的 Rectangle 类，支持面积、周长查询与按比例缩放。",
+  "knowledge": ["class 与 private/public 访问控制", "带参构造函数与成员初始化列表", "const 成员函数"],
+  "interface": "// 你需要实现以下类（不要写 main）\nclass Rectangle {\npublic:\n    Rectangle(double w, double h);\n    double area() const;\n    double perimeter() const;\n    void scale(double factor);\nprivate:\n    double w, h;\n};",
+  "forbid": [],
+  "require": [
+    {"pattern": "\\bclass\\s+Rectangle\\b", "message": "请使用 class 定义 Rectangle 类"},
+    {"pattern": "\\bprivate\\s*:", "message": "请使用 private 封装成员变量"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "float:1e-6",
+  "constraints": [
+    "`1 <= T <= 1000`",
+    "`0 < w, h, factor <= 10000`"
+  ],
+  "out_of_scope": [
+    "输入保证 `w, h, factor` 均为正实数，无需处理负数或 0",
+    "不要求提供默认无参构造函数"
+  ],
+  "hints": [
+    "在构造函数中使用成员初始化列表：`Rectangle(double w, double h) : w(w), h(h) {}`",
+    "`area()` 和 `perimeter()` 不修改对象状态，末尾必须加 `const`，否则无法被 `const Rectangle` 对象调用"
+  ],
+  "starter_code": "class Rectangle {\npublic:\n    Rectangle(double w, double h) : w(w), h(h) {}\n\n    double area() const {\n        // TODO\n        return 0.0;\n    }\n\n    double perimeter() const {\n        // TODO\n        return 0.0;\n    }\n\n    void scale(double factor) {\n        // TODO\n    }\n\nprivate:\n    double w;\n    double h;\n};\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（2 组矩形）", "score": 10},
+    {"tests": "2-3", "scale": "极小与小数缩放（T ≤ 10）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机数据（T ≤ 100）", "score": 10},
+    {"tests": "7-9", "scale": "较大随机数据与大数值（T ≤ 500）", "score": 10},
+    {"tests": "10", "scale": "最大规模（T = 1000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "2\n3 4 2\n1.5 2.5 0.5\n", "output": "12.000000 14.000000 48.000000 28.000000\n3.750000 8.000000 0.937500 4.000000\n"}
+  ]
+}

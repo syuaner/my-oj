@@ -1,0 +1,44 @@
+{
+  "chapter": "memory",
+  "order": 1,
+  "title": "动态一维数组与排序",
+  "difficulty": 1,
+  "mode": "full",
+  "tags": ["new[]", "delete[]", "动态数组", "sort"],
+  "summary": "使用 new int[n] 动态分配一维数组，读入并升序排序输出，最后用 delete[] 释放。",
+  "knowledge": ["new T[n] 动态分配数组", "delete[] 释放数组内存", "std::sort 对原始指针区间排序"],
+  "interface": "",
+  "forbid": [
+    {"pattern": "\\b(malloc|calloc|realloc|free)\\s*\\(", "message": "本题考察 C++ 动态内存，请使用 new[] / delete[]，不要使用 malloc/calloc/realloc/free"}
+  ],
+  "require": [
+    {"pattern": "\\bnew\\b", "message": "请使用 new 动态分配数组"},
+    {"pattern": "\\bdelete\\s*\\[\\s*\\]", "message": "请使用 delete[] 释放动态数组"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 100000`",
+    "`-1000000000 <= a[i] <= 1000000000`"
+  ],
+  "out_of_scope": [
+    "输入保证合法且 $n \\ge 1$，无需处理 $n = 0$ 的情况",
+    "不要求手写排序算法，可直接调用 `<algorithm>` 中的 `std::sort`"
+  ],
+  "hints": [
+    "先读入 `n`，再用 `int* a = new int[n];` 在堆上分配长度为 `n` 的数组",
+    "调用 `std::sort(a, a + n);` 完成升序排序，输出后务必执行 `delete[] a;`"
+  ],
+  "starter_code": "#include <algorithm>\n#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int n;\n    if (!(cin >> n)) return 0;\n    // TODO: 使用 new int[n] 分配数组，读入、排序、输出，并用 delete[] 释放\n    return 0;\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（n = 5）", "score": 10},
+    {"tests": "2-3", "scale": "极小与边界（n = 1、全相等、逆序）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机数据（n ≤ 1000）", "score": 10},
+    {"tests": "7-9", "scale": "较大规模与极值（n ≤ 50000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（n = 100000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "5\n3 -1 4 1 5\n", "output": "-1 1 3 4 5\n"}
+  ]
+}

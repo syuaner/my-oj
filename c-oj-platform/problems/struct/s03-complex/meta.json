@@ -1,0 +1,68 @@
+{
+  "chapter": "struct",
+  "order": 3,
+  "title": "复数运算",
+  "difficulty": 2,
+  "tags": [
+    "结构体",
+    "函数",
+    "返回值"
+  ],
+  "summary": "用结构体表示复数，实现加、减、乘三个函数并规范输出。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`-1000 <= a, b, c, d <= 1000`",
+    "运算符只会是 `+`、`-`、`*` 之一",
+    "运算结果保证在 int 范围内"
+  ],
+  "out_of_scope": [
+    "不涉及除法，也不需要考虑除以零",
+    "不需要处理小数，所有输入和输出都是整数",
+    "虚部为 0 时输出一个整数即可，不需要额外的格式判断"
+  ],
+  "hints": [
+    "定义 `typedef struct { int re, im; } Complex;`",
+    "乘法公式：`(a+bi)(c+di) = (ac-bd) + (ad+bc)i`",
+    "输出时先判断 `im == 0`，再根据正负号决定打印 `+` 还是 `-`，打印负虚部时不要输出两个负号"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（加法）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "样例（乘法）与零、纯虚数",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "结果虚部为 0、减法与随机小整数",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机小整数与 ±1000 边界",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "±1000 大乘法（结果可达 2×10^6）",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "1 2 3 4 +\n",
+      "output": "4+6i\n"
+    },
+    {
+      "input": "1 2 3 4 *\n",
+      "output": "-5+10i\n"
+    }
+  ]
+}

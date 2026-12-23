@@ -1,0 +1,65 @@
+{
+  "chapter": "pointer",
+  "order": 22,
+  "title": "指针区间二分查找",
+  "difficulty": 3,
+  "tags": [
+    "指针",
+    "二分查找",
+    "指针相减"
+  ],
+  "summary": "用两个指针夹出查找区间，返回目标第一次出现的下标。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n, q <= 20000`",
+    "数组按非递减顺序给出",
+    "`-10^9 <= a[i], x <= 10^9`",
+    "查询的值可能不存在；存在重复时要返回第一次出现的下标"
+  ],
+  "out_of_scope": [
+    "数组保证有序，不需要自己排序",
+    "下标从 0 开始，找不到输出 -1",
+    "不需要输出查找次数"
+  ],
+  "hints": [
+    "`const int *lo = a, *hi = a + n;` 表示左闭右开区间",
+    "`mid = lo + (hi - lo) / 2`，写成指针相加的形式",
+    "循环结束时 `lo` 指向第一个不小于 x 的位置；再判断 `*lo == x`"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（n = 5）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与找不到",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "有大量重复值",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "n = q = 10000 的随机数据",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = q = 20000，查询命中边界",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "5 3\n1 3 3 5 9\n3\n4\n9\n",
+      "output": "1\n-1\n4\n"
+    }
+  ]
+}

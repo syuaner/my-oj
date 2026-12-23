@@ -1,0 +1,42 @@
+{
+  "chapter": "class",
+  "order": 4,
+  "title": "static 对象生命周期计数器",
+  "difficulty": 3,
+  "mode": "function",
+  "tags": ["class", "static 成员", "拷贝构造", "析构函数", "内存检查"],
+  "summary": "实现 Widget 类，在默认构造、拷贝构造和析构函数中维护静态存活计数与累计创建计数。",
+  "knowledge": ["static 成员变量与静态成员函数", "默认构造、拷贝构造与析构的调用时机", "局部作用域与 new/delete 对象生命周期"],
+  "interface": "// 你需要实现以下类（不要写 main）\nclass Widget {\npublic:\n    Widget();\n    Widget(const Widget&);\n    ~Widget();\n    static int alive();\n    static int created();\n};",
+  "forbid": [],
+  "require": [
+    {"pattern": "\\bclass\\s+Widget\\b", "message": "请使用 class 定义 Widget 类"},
+    {"pattern": "\\bstatic\\b", "message": "请使用 static 成员维护全局计数"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= Q <= 5000`",
+    "判题机将通过局部作用域、拷贝构造和 `new`/`delete` 创建与销毁对象，并检查最终 `Widget::alive() == 0` 且无内存泄漏"
+  ],
+  "out_of_scope": [
+    "本题为单线程环境，不要求 `std::atomic` 原子计数",
+    "拷贝赋值运算符不会创建新对象，无需修改计数"
+  ],
+  "hints": [
+    "C++17 支持在类内直接写 `inline static int alive_ = 0; inline static int created_ = 0;`",
+    "别忘了在**拷贝构造函数** `Widget(const Widget&)` 里也要 `++alive_; ++created_;`，否则拷贝出的对象析构时会导致 `alive_` 变成负数！"
+  ],
+  "starter_code": "class Widget {\npublic:\n    Widget() {\n        // TODO\n    }\n\n    Widget(const Widget&) {\n        // TODO\n    }\n\n    ~Widget() {\n        // TODO\n    }\n\n    static int alive() {\n        // TODO\n        return 0;\n    }\n\n    static int created() {\n        // TODO\n        return 0;\n    }\n\nprivate:\n    inline static int alive_ = 0;\n    inline static int created_ = 0;\n};\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（NEW/COPY/SCOPE/DEL/STAT）", "score": 10},
+    {"tests": "2-3", "scale": "初始状态、纯局部作用域与重复删除空槽", "score": 10},
+    {"tests": "4-6", "scale": "中等随机生命周期序列（Q ≤ 500）", "score": 10},
+    {"tests": "7-9", "scale": "较大随机序列（Q ≤ 2500）", "score": 10},
+    {"tests": "10", "scale": "最大规模（Q = 5000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "7\nSTAT\nNEW\nCOPY 0\nSCOPE\nSTAT\nDEL 0\nSTAT\n", "output": "0 0\n5 5\n2 5\n1 5\n"}
+  ]
+}

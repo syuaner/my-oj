@@ -1,0 +1,64 @@
+{
+  "chapter": "acm",
+  "order": 3,
+  "title": "计算两点间的距离",
+  "difficulty": 1,
+  "tags": [
+    "多组数据",
+    "浮点",
+    "数学"
+  ],
+  "summary": "多组坐标求欧氏距离，保留两位小数，练习浮点输入输出。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`-1000 <= x1, y1, x2, y2 <= 1000`，坐标为实数",
+    "输入行数在 `1` 到 `500` 之间，读到 EOF 为止",
+    "输出保留两位小数"
+  ],
+  "out_of_scope": [
+    "不需要考虑坐标重合的特殊输出",
+    "不需要输出单位",
+    "浮点误差在两位小数内可以接受"
+  ],
+  "hints": [
+    "距离公式：$\\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}$",
+    "用 `double` 读入，`scanf(\"%lf\")`；输出用 `printf(\"%.2f\")`",
+    "可以包含 `<math.h>` 调用 `sqrt`；手写平方也别用 `int` 截断"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（3-4-5）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "重合点与负坐标",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "随机 10 组",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 200 组",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "500 组与边界坐标",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "0 0 3 4\n",
+      "output": "5.00\n"
+    }
+  ]
+}

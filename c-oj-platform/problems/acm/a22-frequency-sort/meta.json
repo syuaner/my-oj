@@ -1,0 +1,67 @@
+{
+  "chapter": "acm",
+  "order": 22,
+  "title": "按出现次数排序",
+  "difficulty": 4,
+  "tags": [
+    "qsort",
+    "排序",
+    "计数",
+    "结构体"
+  ],
+  "summary": "先统计每个数的出现次数，再用 qsort 按次数降序、数值升序排序。",
+  "time_limit_ms": 1500,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "第一行是数据组数 `T`（`1 <= T <= 10`）",
+    "每组先给 `n`（`1 <= n <= 100000`），随后 `n` 个整数",
+    "`-10^9 <= a[i] <= 10^9`",
+    "按出现次数从多到少输出每个不同的数；次数相同时按数值从小到大",
+    "每个不同的数只输出一次"
+  ],
+  "out_of_scope": [
+    "不需要输出出现次数",
+    "不需要保留原数组中的重复位置",
+    "数据保证至少有一个数"
+  ],
+  "hints": [
+    "先用 qsort 把原数组排序，相同数字就会相邻，便于统计次数",
+    "把每个不同数字与它的次数打包成 `typedef struct { long long val; int cnt; } Item;`",
+    "再对 `Item` 数组 qsort：先比 `cnt` 降序，`cnt` 相同比 `val` 升序"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（1 组）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与全部相同",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "全部不同与负数",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "T = 5、n = 20",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = 100000 与并列次数",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "1\n6\n3 1 3 2 1 3\n",
+      "output": "3 1 2\n"
+    }
+  ]
+}

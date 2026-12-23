@@ -1,0 +1,46 @@
+{
+  "chapter": "stl",
+  "order": 6,
+  "title": "优先队列与合并果子",
+  "difficulty": 3,
+  "mode": "full",
+  "tags": ["priority_queue", "贪心", "小根堆", "STL"],
+  "summary": "使用 std::priority_queue 小根堆实现经典贪心“合并果子”，计算将 n 堆果子合并为一堆的最小总代价。",
+  "knowledge": ["std::priority_queue<long long, std::vector<long long>, std::greater<long long>>", "小根堆维护最小两个元素", "贪心合并与 long long 防溢出"],
+  "interface": "",
+  "forbid": [],
+  "require": [
+    {"pattern": "\\bpriority_queue\\b", "message": "本题考察堆容器适配器，请使用 std::priority_queue"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 100000`",
+    "`1 <= w[i] <= 1000000`",
+    "合并总代价可能超过 `int` 范围，请使用 `long long`"
+  ],
+  "out_of_scope": [
+    "输入保证 $n \\ge 1$ 且每堆果子重量均为正整数",
+    "当 $n = 1$ 时无需合并，最小总代价为 `0`"
+  ],
+  "hints": [
+    "`std::priority_queue<long long>` 默认是大根堆；小根堆写法为 `std::priority_queue<long long, std::vector<long long>, std::greater<long long>> pq;`",
+    "每次当 `pq.size() > 1` 时，弹出最小的两个元素 `a` 和 `b`，将 `a + b` 累加到答案并重新 `pq.push(a + b)`",
+    "时间复杂度 $O(n \\log n)$，注意堆元素类型和总代价都必须用 `long long`"
+  ],
+  "starter_code": "#include <functional>\n#include <iostream>\n#include <queue>\n#include <vector>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // TODO: 读入 n 堆果子重量，用小根堆 priority_queue 求最小合并代价\n    return 0;\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（n = 3）", "score": 10},
+    {"tests": "2-3", "scale": "边界情况（n = 1 零代价 / n = 2）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机数据（n ≤ 500）", "score": 10},
+    {"tests": "7-9", "scale": "较大规模与防 int 溢出（n ≤ 30000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（n = 100000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "3\n1 2 9\n",
+      "output": "15\n"
+    }
+  ]
+}

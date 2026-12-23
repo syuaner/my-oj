@@ -1,0 +1,62 @@
+[
+  {
+    "index": 1,
+    "name": "样例",
+    "scale": "样例（5 次操作）",
+    "score": 10
+  },
+  {
+    "index": 2,
+    "name": "n=1 只查询",
+    "scale": "n = 1 与只查询",
+    "score": 10
+  },
+  {
+    "index": 3,
+    "name": "只在左侧插入",
+    "scale": "n = 1 与只查询",
+    "score": 10
+  },
+  {
+    "index": 4,
+    "name": "小规模随机",
+    "scale": "n、q ≤ 30 的随机操作",
+    "score": 10
+  },
+  {
+    "index": 5,
+    "name": "小规模随机",
+    "scale": "n、q ≤ 30 的随机操作",
+    "score": 10
+  },
+  {
+    "index": 6,
+    "name": "小规模随机",
+    "scale": "n、q ≤ 30 的随机操作",
+    "score": 10
+  },
+  {
+    "index": 7,
+    "name": "n=q=2000",
+    "scale": "n = q = 2000 的随机操作",
+    "score": 10
+  },
+  {
+    "index": 8,
+    "name": "n=q=2000",
+    "scale": "n = q = 2000 的随机操作",
+    "score": 10
+  },
+  {
+    "index": 9,
+    "name": "n=q=5000",
+    "scale": "n = q = 2000 的随机操作",
+    "score": 10
+  },
+  {
+    "index": 10,
+    "name": "n=q=5000 第二次",
+    "scale": "n = q = 5000 的随机操作",
+    "score": 10
+  }
+]

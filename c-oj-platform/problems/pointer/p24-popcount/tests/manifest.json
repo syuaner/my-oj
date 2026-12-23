@@ -1,0 +1,62 @@
+[
+  {
+    "index": 1,
+    "name": "样例",
+    "scale": "样例（几个特殊值）",
+    "score": 10
+  },
+  {
+    "index": 2,
+    "name": "全 1 与全 0",
+    "scale": "0 与全 1",
+    "score": 10
+  },
+  {
+    "index": 3,
+    "name": "2 的幂",
+    "scale": "0 与全 1",
+    "score": 10
+  },
+  {
+    "index": 4,
+    "name": "小数值",
+    "scale": "2 的幂次",
+    "score": 10
+  },
+  {
+    "index": 5,
+    "name": "随机 100 个",
+    "scale": "2 的幂次",
+    "score": 10
+  },
+  {
+    "index": 6,
+    "name": "随机 100 个",
+    "scale": "2 的幂次",
+    "score": 10
+  },
+  {
+    "index": 7,
+    "name": "随机 500 个",
+    "scale": "随机 100 个数",
+    "score": 10
+  },
+  {
+    "index": 8,
+    "name": "随机 200 个",
+    "scale": "随机 100 个数",
+    "score": 10
+  },
+  {
+    "index": 9,
+    "name": "1000 个",
+    "scale": "随机 100 个数",
+    "score": 10
+  },
+  {
+    "index": 10,
+    "name": "大量接近全 1",
+    "scale": "1000 个随机数",
+    "score": 10
+  }
+]

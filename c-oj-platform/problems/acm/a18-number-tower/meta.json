@@ -1,0 +1,65 @@
+{
+  "chapter": "acm",
+  "order": 18,
+  "title": "数塔",
+  "difficulty": 4,
+  "tags": [
+    "多组数据",
+    "动态规划",
+    "数字三角形"
+  ],
+  "summary": "从数塔顶端走到底部，每次只能走向正下方或右下方，求最大路径和。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "第一行是数据组数 `T`（`1 <= T <= 10`）",
+    "每组先给 `n`（`1 <= n <= 100`），随后 `n` 行，第 `i` 行有 `i` 个整数",
+    "`0 <= a[i][j] <= 99`",
+    "从顶端出发，每次只能走向下一行的同列或下一列"
+  ],
+  "out_of_scope": [
+    "不需要输出路径",
+    "不需要考虑负数",
+    "每组输出一个整数，不要求 Case 前缀"
+  ],
+  "hints": [
+    "从下往上递推：`dp[i][j] = a[i][j] + max(dp[i+1][j], dp[i+1][j+1])`",
+    "最后 `dp[1][1]` 就是答案",
+    "也可以用一个一维数组原地更新"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（5 层）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与 n = 2",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "随机 5 组 n ≤ 10",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "T = 10、n = 20",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = 100 与全 0 / 全 99",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "1\n5\n7\n3 8\n8 1 0\n2 7 4 4\n4 5 2 6 5\n",
+      "output": "30\n"
+    }
+  ]
+}

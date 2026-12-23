@@ -1,0 +1,9 @@
+8
+ADD 0 101 build
+ADD 0 102 test
+ADD 1 201 deploy
+MOVE 0 1
+SHOW 0
+SHOW 1
+DROP 1
+SHOW 1

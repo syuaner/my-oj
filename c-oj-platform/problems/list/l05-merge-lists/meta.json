@@ -1,0 +1,65 @@
+{
+  "chapter": "list",
+  "order": 5,
+  "title": "合并两个有序链表",
+  "difficulty": 3,
+  "tags": [
+    "链表",
+    "归并",
+    "指针操作"
+  ],
+  "summary": "把两条有序链表按值归并成一条，练指针的接驳。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n, m <= 10000`",
+    "两条链表都按非递减顺序给出",
+    "`-10^9 <= a[i] <= 10^9`",
+    "重复元素全部保留"
+  ],
+  "out_of_scope": [
+    "两条链表都不为空",
+    "不需要去重",
+    "不需要原地合并，可以新建结点"
+  ],
+  "hints": [
+    "创建两个哨兵结点（dummy）简化边界，最后返回 `dummy.next`",
+    "比较两个头结点的值，把小的接到结果尾部并后移",
+    "某条链表走完后，把另一条剩余部分直接接到尾部"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（3 + 3）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = m = 1 与全部相同",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "随机 20 + 30",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "5000 + 5000",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "10000 + 10000",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "3 3\n1 3 5\n2 4 6\n",
+      "output": "1 2 3 4 5 6\n"
+    }
+  ]
+}

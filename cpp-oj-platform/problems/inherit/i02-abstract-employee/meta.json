@@ -1,0 +1,47 @@
+{
+  "chapter": "inherit",
+  "order": 2,
+  "title": "抽象员工类与虚析构",
+  "difficulty": 3,
+  "mode": "function",
+  "tags": ["抽象类", "纯虚函数", "虚析构", "内存检查", "多态"],
+  "summary": "实现抽象基类 Employee 及 Manager、Engineer、Intern 派生类，按薪资排序输出并验证通过基类指针 delete 无内存泄漏。",
+  "knowledge": ["抽象基类与纯虚函数", "虚析构函数防止派生类资源泄漏", "基类成员的派生类初始化", "memcheck 内存泄漏检测"],
+  "interface": "// 你需要定义以下类（不要写 main）\nclass Employee {\npublic:\n    std::string name;\n    explicit Employee(std::string n) : name(std::move(n)) {}\n    virtual ~Employee() = default;\n    virtual double salary() const = 0;\n};\n\nclass Manager : public Employee { /* Manager(const std::string& name, double base, double bonus) */ };\nclass Engineer : public Employee { /* Engineer(const std::string& name, double hourly, double hours) */ };\nclass Intern : public Employee { /* Intern(const std::string& name, double stipend) */ };",
+  "forbid": [],
+  "require": [
+    {"pattern": "\\bvirtual\\b", "message": "请使用 virtual 声明虚析构函数与纯虚函数 salary()"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "float:1e-6",
+  "constraints": [
+    "`1 <= n <= 1000`",
+    "员工姓名由可见 ASCII 字符组成（不含空白），长度不超过 `64`",
+    "各项薪资参数均为非负实数，不超过 `1e6`",
+    "判题机通过 `Employee*` 删除每个对象并检查内存泄漏（长姓名会触发堆分配）"
+  ],
+  "out_of_scope": [
+    "不考察负数薪资或非法岗位类型",
+    "排序与输入输出由判题机完成，你只需实现 4 个类"
+  ],
+  "hints": [
+    "`Employee` 必须声明 `virtual ~Employee() = default;` 和 `virtual double salary() const = 0;`",
+    "在派生类构造函数的初始化列表中调用 `Employee(name)` 初始化基类的 `name` 成员",
+    "薪资规则：`Manager` 为 `base + bonus`，`Engineer` 为 `hourly * hours`，`Intern` 为 `stipend`"
+  ],
+  "starter_code": "#include <string>\n#include <utility>\n\nclass Employee {\npublic:\n    std::string name;\n    explicit Employee(std::string n) : name(std::move(n)) {}\n    virtual ~Employee() = default;\n    virtual double salary() const = 0;\n};\n\nclass Manager : public Employee {\n    // TODO: Manager(const std::string& name, double base, double bonus)\n};\n\nclass Engineer : public Employee {\n    // TODO: Engineer(const std::string& name, double hourly, double hours)\n};\n\nclass Intern : public Employee {\n    // TODO: Intern(const std::string& name, double stipend)\n};\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（3 类员工 + 同薪按姓名排序）", "score": 10},
+    {"tests": "2-3", "scale": "单人及同薪资并列测试", "score": 10},
+    {"tests": "4-6", "scale": "中等规模（含超长姓名触发堆分配）", "score": 10},
+    {"tests": "7-9", "scale": "较大规模（n ≤ 300）", "score": 10},
+    {"tests": "10", "scale": "最大规模（n = 1000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "4\nM Alice 12000 3000\nE Bob 150 100\nI Carol 4500\nE Dave 200 80\n",
+      "output": "Dave 16000.00\nAlice 15000.00\nBob 15000.00\nCarol 4500.00\n"
+    }
+  ]
+}

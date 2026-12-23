@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.exe
+c-oj-platform/data/
+cpp-oj-platform/data/
+.DS_Store
+Thumbs.db

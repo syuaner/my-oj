@@ -1,0 +1,45 @@
+{
+  "chapter": "stl",
+  "order": 2,
+  "title": "sort 与 Lambda 多关键字排序",
+  "difficulty": 2,
+  "mode": "full",
+  "tags": ["sort", "lambda", "结构体", "多关键字排序"],
+  "summary": "读入 n 名学生的三科成绩，使用 std::sort 与 lambda 表达式按总分降序、数学降序、姓名升序排序并输出前 k 名。",
+  "knowledge": ["std::sort 自定义比较器", "Lambda 表达式 [](const auto& a, const auto& b) { ... }", "严格弱序（Strict Weak Ordering）"],
+  "interface": "",
+  "forbid": [],
+  "require": [
+    {"pattern": "\\[[^\\]]*\\]\\s*\\(", "message": "请使用 lambda 表达式作为排序比较器"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= k <= n <= 100000`",
+    "学生姓名由英文字母和数字组成，长度不超过 `20`，保证互不相同",
+    "语文、数学、英语成绩均为 `[0, 100]` 内的整数"
+  ],
+  "out_of_scope": [
+    "保证 $1 \\le k \\le n$ 且姓名互不重复，不存在完全并列无法区分的情况"
+  ],
+  "hints": [
+    "在结构体中提供 `int total() const { return chinese + math + english; }` 方法，比较逻辑更清晰",
+    "lambda 比较器需满足严格弱序：如果总分不同返回 `a.total() > b.total()`；否则如果数学不同返回 `a.math > b.math`；否则返回 `a.name < b.name`",
+    "切记比较器中相等时必须返回 `false`（不要写 `>=` 或 `<=`）"
+  ],
+  "starter_code": "#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nstruct Student {\n    string name;\n    int chinese, math, english;\n    int total() const { return chinese + math + english; }\n};\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // TODO: 读入学生信息，使用 std::sort + lambda 排序并输出前 k 名\n    return 0;\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（含总分相同与数学相同）", "score": 10},
+    {"tests": "2-3", "scale": "单人与全员同总分/同数学边界", "score": 10},
+    {"tests": "4-6", "scale": "中等随机数据（n ≤ 500）", "score": 10},
+    {"tests": "7-9", "scale": "较大规模（n ≤ 30000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（n = 100000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "4 3\nAlice 90 95 85\nBob 95 90 85\nCarol 90 95 85\nDave 80 100 100\n",
+      "output": "Dave 280\nAlice 270\nCarol 270\n"
+    }
+  ]
+}

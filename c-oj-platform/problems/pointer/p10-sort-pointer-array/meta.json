@@ -1,0 +1,66 @@
+{
+  "chapter": "pointer",
+  "order": 10,
+  "title": "指针数组排序字符串",
+  "difficulty": 3,
+  "tags": [
+    "指针",
+    "指针数组",
+    "qsort",
+    "字符串"
+  ],
+  "summary": "用 char* 数组保存字符串，通过交换指针完成字典序排序。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 2000`",
+    "每个单词只含小写字母，长度不超过 20",
+    "单词可能重复",
+    "按字典序从小到大输出"
+  ],
+  "out_of_scope": [
+    "不区分大小写，全部是小写字母",
+    "重复单词保持相邻输出即可，不要求稳定排序",
+    "不需要输出单词长度"
+  ],
+  "hints": [
+    "`char **words = malloc(n * sizeof(char *));`，每个元素再单独 `malloc`",
+    "`qsort` 的比较函数收到的是「指向 char* 的指针」，要写成 `*(char *const *)a`",
+    "也可以自己写选择排序，交换的是指针而不是字符串内容"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（4 个单词）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与全部相同",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "n ≤ 20 的随机单词",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "n = 1000 的随机单词",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = 2000 的随机单词",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "4\npear\napple\nzoo\nbanana\n",
+      "output": "apple\nbanana\npear\nzoo\n"
+    }
+  ]
+}

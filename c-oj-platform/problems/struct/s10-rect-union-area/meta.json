@@ -1,0 +1,66 @@
+{
+  "chapter": "struct",
+  "order": 10,
+  "title": "矩形面积并",
+  "difficulty": 4,
+  "tags": [
+    "结构体",
+    "几何",
+    "排序",
+    "去重"
+  ],
+  "summary": "多个轴对齐矩形可能有重叠，求它们并集的面积，练习结构体与坐标压缩。",
+  "time_limit_ms": 2000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 100`",
+    "`0 <= x1 < x2 <= 10000`，`0 <= y1 < y2 <= 10000`",
+    "所有坐标都是整数",
+    "答案不超过 `10^8`，可以用 int 保存"
+  ],
+  "out_of_scope": [
+    "矩形都是轴对齐的，不需要处理旋转或斜边",
+    "不会出现退化矩形（宽或高为 0）",
+    "只需要输出面积，不需要输出覆盖区域"
+  ],
+  "hints": [
+    "把矩形定义成 `typedef struct { int x1, y1, x2, y2; } Rect;`",
+    "收集所有横坐标和纵坐标，排序去重，得到不超过 200 条网格线",
+    "枚举压缩后的小格子，只要它被任意矩形覆盖，就累加 `(dx * dy)`；n 很小，这种 O(n^3) 做法足够快"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（2 个重叠矩形）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "单个矩形与完全相同的两个矩形",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "互不相交的矩形",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 20 个矩形",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "100 个矩形（大量重叠）",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "2\n0 0 2 2\n1 1 3 3\n",
+      "output": "7\n"
+    }
+  ]
+}

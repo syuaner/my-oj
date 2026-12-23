@@ -1,0 +1,65 @@
+{
+  "chapter": "acm",
+  "order": 14,
+  "title": "人见人爱 A^B",
+  "difficulty": 3,
+  "tags": [
+    "多组数据",
+    "快速幂",
+    "取模"
+  ],
+  "summary": "求 A 的 B 次方的最后三位数字，用快速幂避免溢出。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`0 <= A, B <= 10000`",
+    "多组数据，每行 `A B`，`0 0` 表示输入结束",
+    "输出 $A^B \\bmod 1000$ 的值（最后三位数字，不补前导零）",
+    "结束标记 `0 0` 之前至少有一组数据"
+  ],
+  "out_of_scope": [
+    "0^0 不会出现（它正好是结束标记）",
+    "不需要输出完整幂值",
+    "结果 0 直接输出 `0`"
+  ],
+  "hints": [
+    "每乘一次就 `% 1000`，这样中间结果始终很小",
+    "快速幂：`b` 为奇数时乘入答案，`b` 每次右移一位，底数平方",
+    "`B` 最大 10000，即使朴素循环乘法也能过，但建议写快速幂"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（2 组）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "0 与 1 的幂",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "普通幂",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "随机 50 组",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "500 组与 A = B = 10000",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "2 3\n3 4\n0 0\n",
+      "output": "8\n81\n"
+    }
+  ]
+}

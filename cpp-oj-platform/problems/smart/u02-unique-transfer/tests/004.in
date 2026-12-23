@@ -1,0 +1,201 @@
+200
+ADD 0 1 scan_81
+DROP 1
+DROP 1
+MOVE 0 1
+DROP 0
+MOVE 1 1
+ADD 1 2 lint_28
+MOVE 1 1
+DROP 0
+ADD 0 3 scan_4
+SHOW 0
+MOVE 1 1
+MOVE 0 0
+MOVE 0 0
+ADD 1 4 serve_39
+ADD 0 5 test_96
+ADD 0 6 clean_87
+ADD 1 7 cache_91
+ADD 0 8 audit_52
+ADD 0 9 build_5
+DROP 1
+ADD 0 10 deploy_11
+DROP 1
+DROP 1
+MOVE 0 1
+MOVE 0 1
+ADD 1 11 deploy_8
+ADD 0 12 sync_92
+DROP 1
+MOVE 0 1
+MOVE 0 0
+MOVE 1 1
+ADD 1 13 check_88
+ADD 1 14 deploy_2
+ADD 1 15 cache_48
+MOVE 0 1
+MOVE 0 1
+ADD 0 16 serve_39
+ADD 0 17 pack_66
+DROP 1
+MOVE 0 1
+ADD 1 18 scan_20
+DROP 1
+ADD 1 19 clean_44
+ADD 1 20 clean_48
+ADD 1 21 index_52
+MOVE 1 0
+ADD 0 22 serve_38
+MOVE 0 1
+ADD 0 23 pack_61
+MOVE 0 0
+MOVE 1 0
+DROP 1
+ADD 1 24 lint_56
+DROP 0
+ADD 0 25 lint_59
+ADD 0 26 check_43
+ADD 1 27 index_18
+ADD 0 28 index_32
+MOVE 1 0
+MOVE 1 1
+ADD 0 29 cache_85
+ADD 1 30 serve_99
+MOVE 1 0
+ADD 1 31 deploy_80
+ADD 0 32 build_22
+MOVE 0 0
+MOVE 0 0
+ADD 0 33 index_54
+MOVE 1 0
+ADD 1 34 deploy_23
+MOVE 1 0
+ADD 0 35 build_45
+ADD 0 36 deploy_74
+ADD 1 37 lint_53
+MOVE 0 0
+MOVE 1 1
+DROP 0
+DROP 0
+DROP 1
+ADD 1 38 parse_56
+MOVE 0 0
+DROP 0
+MOVE 1 1
+DROP 0
+ADD 0 39 index_79
+MOVE 0 0
+ADD 0 40 pack_77
+ADD 0 41 build_34
+ADD 1 42 clean_63
+ADD 1 43 parse_46
+MOVE 0 0
+MOVE 0 0
+MOVE 0 1
+DROP 0
+MOVE 1 1
+ADD 0 44 clean_1
+ADD 0 45 audit_14
+ADD 0 46 sync_29
+DROP 1
+DROP 1
+DROP 0
+MOVE 0 1
+MOVE 0 1
+MOVE 0 1
+DROP 0
+ADD 0 47 serve_22
+ADD 0 48 sync_50
+ADD 0 49 build_14
+ADD 0 50 check_14
+DROP 0
+ADD 0 51 deploy_66
+MOVE 0 0
+ADD 0 52 parse_92
+ADD 1 53 serve_25
+ADD 1 54 test_45
+MOVE 0 1
+MOVE 1 1
+MOVE 1 1
+ADD 1 55 scan_9
+MOVE 1 0
+ADD 1 56 parse_36
+ADD 1 57 serve_54
+MOVE 0 0
+SHOW 0
+DROP 1
+ADD 0 58 lint_69
+DROP 1
+ADD 0 59 cache_4
+MOVE 0 0
+ADD 1 60 lint_90
+ADD 1 61 serve_24
+MOVE 0 1
+ADD 1 62 test_88
+MOVE 0 0
+ADD 0 63 check_74
+MOVE 0 0
+MOVE 1 0
+MOVE 0 0
+ADD 1 64 audit_43
+ADD 1 65 pack_27
+ADD 0 66 test_2
+ADD 0 67 serve_51
+ADD 1 68 check_39
+ADD 1 69 serve_83
+MOVE 1 1
+DROP 0
+DROP 1
+ADD 0 70 audit_57
+ADD 0 71 scan_55
+ADD 1 72 lint_53
+ADD 0 73 sync_2
+DROP 1
+DROP 1
+ADD 0 74 index_51
+DROP 1
+DROP 0
+ADD 0 75 cache_15
+ADD 1 76 sync_48
+DROP 0
+ADD 0 77 index_22
+ADD 0 78 cache_24
+MOVE 0 1
+DROP 0
+ADD 1 79 parse_1
+MOVE 1 0
+MOVE 1 0
+MOVE 1 0
+ADD 1 80 check_29
+ADD 0 81 sync_38
+DROP 0
+MOVE 0 0
+DROP 0
+DROP 0
+MOVE 0 1
+SHOW 1
+MOVE 0 1
+ADD 0 82 test_21
+MOVE 1 1
+DROP 1
+DROP 0
+MOVE 1 1
+ADD 0 83 audit_25
+MOVE 0 0
+DROP 1
+MOVE 1 0
+ADD 1 84 lint_60
+ADD 0 85 build_97
+ADD 0 86 check_25
+MOVE 0 0
+DROP 0
+MOVE 0 1
+DROP 0
+MOVE 1 1
+ADD 1 87 index_3
+MOVE 1 0
+ADD 1 88 index_53
+ADD 0 89 scan_18
+SHOW 0
+SHOW 1

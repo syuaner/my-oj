@@ -1,0 +1,45 @@
+{
+  "chapter": "inherit",
+  "order": 1,
+  "title": "图形面积与虚函数多态",
+  "difficulty": 2,
+  "mode": "function",
+  "tags": ["继承", "虚函数", "多态", "纯虚函数", "虚析构"],
+  "summary": "定义抽象基类 Shape 及 Circle、Rect、Triangle 派生类，通过基类指针数组多态计算面积。",
+  "knowledge": ["virtual 纯虚函数与抽象类", "override 重写虚函数", "虚析构函数 virtual ~Shape()", "基类指针实现运行时多态"],
+  "interface": "// 你需要定义以下类（不要写 main）\n// 约定 PI = 3.14159265358979323846\nclass Shape {\npublic:\n    virtual ~Shape() = default;\n    virtual double area() const = 0;\n    virtual std::string name() const = 0;\n};\n\nclass Circle : public Shape { /* Circle(double r), name() 返回 \"Circle\" */ };\nclass Rect : public Shape { /* Rect(double w, double h), name() 返回 \"Rect\" */ };\nclass Triangle : public Shape { /* Triangle(double a, double b, double c), name() 返回 \"Triangle\" */ };",
+  "forbid": [],
+  "require": [
+    {"pattern": "\\bvirtual\\b", "message": "本题考察多态，请在基类中使用 virtual 声明虚函数与虚析构函数"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "float:1e-6",
+  "constraints": [
+    "`1 <= n <= 1000`",
+    "所有边长与半径均为正实数，且不超过 `1000.0`",
+    "所有三角形输入均保证满足两边之和大于第三边"
+  ],
+  "out_of_scope": [
+    "不考察退化三角形（面积为 0）或负数边长",
+    "不需要自行编写 `main` 函数与输入输出逻辑"
+  ],
+  "hints": [
+    "三角形面积使用海伦公式：$s = (a + b + c) / 2$，$\\text{area} = \\sqrt{s(s-a)(s-b)(s-c)}$",
+    "基类 `Shape` 必须声明虚析构函数 `virtual ~Shape() = default;`，派生类重写函数时建议加上 `override` 关键字"
+  ],
+  "starter_code": "#include <cmath>\n#include <string>\n\nconstexpr double PI = 3.14159265358979323846;\n\nclass Shape {\npublic:\n    virtual ~Shape() = default;\n    virtual double area() const = 0;\n    virtual std::string name() const = 0;\n};\n\nclass Circle : public Shape {\n    // TODO: 实现构造函数 Circle(double r)、area() 与 name()\n};\n\nclass Rect : public Shape {\n    // TODO: 实现构造函数 Rect(double w, double h)、area() 与 name()\n};\n\nclass Triangle : public Shape {\n    // TODO: 实现构造函数 Triangle(double a, double b, double c)、area() 与 name()\n};\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（3 种图形各 1 个）", "score": 10},
+    {"tests": "2-4", "scale": "单一图形测试（全圆 / 全矩形 / 全三角形）", "score": 10},
+    {"tests": "5-7", "scale": "中等随机混合（n ≤ 50）", "score": 10},
+    {"tests": "8-9", "scale": "小数边长与较大规模（n ≤ 300）", "score": 10},
+    {"tests": "10", "scale": "最大规模（n = 1000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "3\nC 2\nR 3 4\nT 3 4 5\n",
+      "output": "Circle 12.566371\nRect 12.000000\nTriangle 6.000000\n30.566371\n"
+    }
+  ]
+}

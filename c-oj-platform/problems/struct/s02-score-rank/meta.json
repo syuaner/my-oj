@@ -1,0 +1,64 @@
+{
+  "chapter": "struct",
+  "order": 2,
+  "title": "成绩排名",
+  "difficulty": 2,
+  "tags": [
+    "结构体",
+    "排序",
+    "比较规则"
+  ],
+  "summary": "按总分从高到低排名，同分按姓名字典序，练习结构体排序。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= n <= 2000`",
+    "姓名只含小写英文字母，长度不超过 15，且互不相同",
+    "总分是 `0` 到 `750` 之间的整数"
+  ],
+  "out_of_scope": [
+    "总分相同且姓名也相同的情况不会出现",
+    "不需要处理名次并列的显示方式，逐行输出排序结果即可",
+    "输入保证格式正确"
+  ],
+  "hints": [
+    "`qsort` 的比较函数签名是 `int cmp(const void *a, const void *b)`，记得把 `void *` 转回结构体指针",
+    "比较函数里先比分数，分数相同再用 `strcmp` 比姓名",
+    "分数降序写 `b->score - a->score`，姓名升序写 `strcmp(a->name, b->name)`"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（n = 4）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "n = 1 与全部分数相同",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "n ≤ 10 的随机数据",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "n ≤ 500 的随机数据",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "n = 2000 的随机数据（含大量同分）",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "4\namy 600\nbob 640\ncarl 600\ndave 590\n",
+      "output": "bob 640\namy 600\ncarl 600\ndave 590\n"
+    }
+  ]
+}

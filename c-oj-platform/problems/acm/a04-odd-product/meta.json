@@ -1,0 +1,66 @@
+{
+  "chapter": "acm",
+  "order": 4,
+  "title": "奇数的乘积",
+  "difficulty": 2,
+  "tags": [
+    "多组数据",
+    "循环",
+    "long long"
+  ],
+  "summary": "每组读入 n 个数，求其中所有奇数的乘积；没有奇数时输出 1。",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "每组第一个整数 `n`（`1 <= n <= 100`），随后 `n` 个整数",
+    "每个整数的绝对值不超过 `1000`",
+    "每组中奇数的个数不超过 20，且乘积的绝对值不超过 `10^18`",
+    "数据组数不超过 `500`，读到 EOF 为止",
+    "负奇数也算奇数"
+  ],
+  "out_of_scope": [
+    "不需要处理 n = 0",
+    "不需要输出乘积的符号说明",
+    "组内数字可能跨多行，按空白字符读取即可"
+  ],
+  "hints": [
+    "用 `while (scanf(\"%d\", &n) == 1)` 读取每组",
+    "`x % 2 != 0` 可以同时判断正奇数和负奇数",
+    "乘积初始化为 `1`，这样没有奇数时正好输出 1；用 `long long` 保存乘积"
+  ],
+  "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* 在这里写代码 */\n    return 0;\n}\n",
+  "test_plan": [
+    {
+      "tests": "1",
+      "scale": "样例（2 组）",
+      "score": 10
+    },
+    {
+      "tests": "2-3",
+      "scale": "全是偶数",
+      "score": 10
+    },
+    {
+      "tests": "4-6",
+      "scale": "含负奇数",
+      "score": 10
+    },
+    {
+      "tests": "7-9",
+      "scale": "单个数",
+      "score": 10
+    },
+    {
+      "tests": "10",
+      "scale": "随机 20–500 组与乘积边界",
+      "score": 10
+    }
+  ],
+  "samples": [
+    {
+      "input": "3 1 2 3\n2 2 4\n",
+      "output": "3\n1\n"
+    }
+  ]
+}

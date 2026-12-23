@@ -1,0 +1,62 @@
+[
+  {
+    "index": 1,
+    "name": "样例",
+    "scale": "样例（2 组）",
+    "score": 10
+  },
+  {
+    "index": 2,
+    "name": "全是偶数",
+    "scale": "全是偶数",
+    "score": 10
+  },
+  {
+    "index": 3,
+    "name": "含负奇数",
+    "scale": "全是偶数",
+    "score": 10
+  },
+  {
+    "index": 4,
+    "name": "单个数",
+    "scale": "含负奇数",
+    "score": 10
+  },
+  {
+    "index": 5,
+    "name": "随机 20 组",
+    "scale": "含负奇数",
+    "score": 10
+  },
+  {
+    "index": 6,
+    "name": "随机 20 组",
+    "scale": "含负奇数",
+    "score": 10
+  },
+  {
+    "index": 7,
+    "name": "随机 20 组",
+    "scale": "单个数",
+    "score": 10
+  },
+  {
+    "index": 8,
+    "name": "100 个数的组",
+    "scale": "单个数",
+    "score": 10
+  },
+  {
+    "index": 9,
+    "name": "500 组",
+    "scale": "单个数",
+    "score": 10
+  },
+  {
+    "index": 10,
+    "name": "乘积接近边界",
+    "scale": "随机 20–500 组与乘积边界",
+    "score": 10
+  }
+]

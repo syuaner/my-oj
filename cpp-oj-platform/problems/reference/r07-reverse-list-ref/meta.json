@@ -1,0 +1,47 @@
+{
+  "chapter": "reference",
+  "order": 7,
+  "title": "指针引用综合：链表原地反转与中点",
+  "difficulty": 4,
+  "mode": "function",
+  "tags": ["指针引用", "链表反转", "快慢指针", "内存检查"],
+  "summary": "使用指针引用实现单链表原地反转 reverseList(Node*& head) 与快慢指针找中点 middle(Node* head)。",
+  "knowledge": ["三指针原地反转单链表", "快慢指针定位链表中点", "Node*& 修改头指针与 Node* 只读遍历的区别", "内存泄漏检查"],
+  "interface": "// 判题机已提前定义如下节点结构体（不要重复定义，也不要写 main）：\nstruct Node {\n    int val;\n    Node* next;\n};\n\n// 你需要实现以下两个函数：\nvoid reverseList(Node*& head);\nNode* middle(Node* head);",
+  "forbid": [
+    {"pattern": "\\b(malloc|calloc|realloc|free)\\s*\\(", "message": "本题考察 C++ 指针与引用操作，不要使用 malloc/calloc/realloc/free"}
+  ],
+  "require": [],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= T <= 200`，每组链表长度 `0 <= n <= 20000`，所有组 `n` 之和 `<= 40000`",
+    "`-10^9 <= val <= 10^9`",
+    "`middle(head)`：空链表返回 `nullptr`；若有偶数个节点（设长度 $2k$），返回**后半段第一个节点**（即 0-based 下标为 $k$ 的节点，标准快慢指针结果）",
+    "`reverseList(head)`：原地反转链表并更新 `head`，不得泄漏或破坏任何节点"
+  ],
+  "out_of_scope": [
+    "不要在代码中重新定义 `struct Node`",
+    "输入链表均无环"
+  ],
+  "hints": [
+    "`reverseList` 使用三个指针 `prev = nullptr`、`cur = head`、`nxt`：循环中保存 `nxt = cur->next`，令 `cur->next = prev`，推进 `prev = cur; cur = nxt;`，最后 `head = prev;`",
+    "`middle` 使用快慢指针：`Node* slow = head; Node* fast = head; while (fast && fast->next) { slow = slow->next; fast = fast->next->next; } return slow;`",
+    "`reverseList` 只需要改写节点的 `next` 指针，完全不需要 `new`/`delete`；如果新建节点却忘了释放旧节点会触发内存泄漏检查"
+  ],
+  "starter_code": "// 注意：struct Node { int val; Node* next; }; 已由判题机提供，请勿重复定义\n\nvoid reverseList(Node*& head) {\n    // TODO\n}\n\nNode* middle(Node* head) {\n    // TODO\n    return nullptr;\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（奇数长度、偶数长度、空链表）", "score": 10},
+    {"tests": "2-3", "scale": "边界情况（长度 0、1、2、3）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机链表（sum(n) ≤ 3000）", "score": 10},
+    {"tests": "7-9", "scale": "较大链表（sum(n) ≤ 25000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（sum(n) = 40000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "3\n5\n1 2 3 4 5\n4\n10 20 30 40\n0\n",
+      "output": "3 3\n5 4 3 2 1\n30 20\n40 30 20 10\nNONE NONE\nEMPTY\n"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "chapter": "class",
+  "order": 2,
+  "title": "分数类与初始化列表",
+  "difficulty": 2,
+  "mode": "function",
+  "tags": ["class", "初始化列表", "默认参数", "约分"],
+  "summary": "实现 Fraction 类，通过带默认参数的构造函数与初始化列表完成约分、分母正化与字符串格式化。",
+  "knowledge": ["成员初始化列表", "构造函数默认参数", "std::gcd 约分与符号规范化", "const 成员函数返回 std::string"],
+  "interface": "// 你需要实现以下类（不要写 main）\nclass Fraction {\npublic:\n    Fraction(long long num = 0, long long den = 1);\n    std::string str() const;\n};",
+  "forbid": [],
+  "require": [
+    {"pattern": "\\bclass\\s+Fraction\\b", "message": "请使用 class 定义 Fraction 类"}
+  ],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= Q <= 10000`",
+    "`-10^12 <= num, den <= 10^12`，保证 `den != 0`"
+  ],
+  "out_of_scope": [
+    "输入保证分母不为 0，无需处理除零异常",
+    "本题暂不要求重载四则运算符（将在后续题目实现）"
+  ],
+  "hints": [
+    "构造函数先用初始化列表 `num_(num), den_(den)`，然后在函数体中做规范化：若 `den_ < 0` 则分子分母同时取反；若 `num_ == 0` 则 `den_ = 1`；否则除以 `std::gcd(std::abs(num_), den_)`",
+    "返回字符串时可用 `std::to_string(num_) + \"/\" + std::to_string(den_)`"
+  ],
+  "starter_code": "#include <cstdlib>\n#include <numeric>\n#include <string>\n\nclass Fraction {\npublic:\n    Fraction(long long num = 0, long long den = 1) : num_(num), den_(den) {\n        // TODO: 保持分母为正，0 表示为 0/1，并约分到最简形式\n    }\n\n    std::string str() const {\n        // TODO: 返回 \"num/den\"\n        return \"0/1\";\n    }\n\nprivate:\n    long long num_;\n    long long den_;\n};\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（默认构造、单参、双参、负数与零）", "score": 10},
+    {"tests": "2-3", "scale": "零与负号边界（Q ≤ 30）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机分数（Q ≤ 500）", "score": 10},
+    {"tests": "7-9", "scale": "64 位大整数约分（Q ≤ 3000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（Q = 10000）", "score": 10}
+  ],
+  "samples": [
+    {"input": "5\nDEF\nONE 7\nTWO 6 -8\nTWO -12 -18\nTWO 0 -5\n", "output": "0/1\n7/1\n-3/4\n2/3\n0/1\n"}
+  ]
+}

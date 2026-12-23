@@ -1,0 +1,44 @@
+{
+  "chapter": "basics",
+  "order": 4,
+  "title": "默认参数 power 与 repeat",
+  "difficulty": 2,
+  "mode": "function",
+  "tags": ["默认参数", "std::string", "整数幂"],
+  "summary": "实现带默认参数的 power 与 repeat 函数，支持 1/2/3 个不同实参个数的调用。",
+  "knowledge": ["函数默认参数必须从右向左连续指定", "默认参数的声明与调用匹配", "整数幂计算与字符串拼接"],
+  "interface": "// 你需要实现以下两个带默认参数的函数（不要写 main）\nlong long power(long long base, int exp = 2);\nstd::string repeat(const std::string& s, int times = 2, const std::string& sep = \"\");",
+  "forbid": [],
+  "require": [],
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 256,
+  "checker": "tokens",
+  "constraints": [
+    "`1 <= q <= 2000`",
+    "`power`: `0 <= exp <= 30`，保证结果在 64 位有符号整数 `long long` 范围内；约定 `power(x, 0) == 1`",
+    "`repeat`: `0 <= times <= 50`，`s` 和 `sep` 均不含空格，长度 `<= 20`；当 `times <= 0` 时返回空串 `\"\"`"
+  ],
+  "out_of_scope": [
+    "不考察负指数 `exp < 0`",
+    "不考察结果溢出 `long long` 的情况"
+  ],
+  "hints": [
+    "默认参数只能从右往左连续提供默认值，例如 `int times = 2, const std::string& sep = \"\"`",
+    "如果 `times <= 0`，`repeat` 应直接返回空字符串 `\"\"`；否则在相邻两份 `s` 之间插入 `sep`",
+    "切忌用 `std::pow` 计算整数幂，浮点精度可能导致大整数结果偏差，请用整数循环或快速幂"
+  ],
+  "starter_code": "#include <string>\n\nlong long power(long long base, int exp = 2) {\n    // TODO\n    return 0;\n}\n\nstd::string repeat(const std::string& s, int times = 2, const std::string& sep = \"\") {\n    // TODO\n    return \"\";\n}\n",
+  "test_plan": [
+    {"tests": "1", "scale": "样例（覆盖 P1/P2/R1/R2/R3 五种调用）", "score": 10},
+    {"tests": "2-3", "scale": "边界情况（exp=0、底数为负、times=0/1）", "score": 10},
+    {"tests": "4-6", "scale": "中等随机查询（q ≤ 200）", "score": 10},
+    {"tests": "7-9", "scale": "大指数与较长拼接（q ≤ 1000）", "score": 10},
+    {"tests": "10", "scale": "最大规模（q = 2000）", "score": 10}
+  ],
+  "samples": [
+    {
+      "input": "5\nP1 7\nP2 2 10\nR1 hi\nR2 ab 3\nR3 ha 3 -\n",
+      "output": "49\n1024\n[hihi]\n[ababab]\n[ha-ha-ha]\n"
+    }
+  ]
+}
